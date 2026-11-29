@@ -321,6 +321,8 @@ footer{border-top:1px solid var(--rule);padding:72px 0 48px;background:var(--gro
 .slat-title-b{position:absolute;bottom:0;left:0;right:0}
 .slat-kicker{font-size:16px;color:rgba(255,255,255,.7);margin:0 0 16px}
 .slat-sub{font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.75);margin:28px 0 0;max-width:52ch}
+.slat-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:17px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;transition:border-color .2s}
+.slat-link:hover{border-color:#fff}
 
 /* detail-page intro between hero and content */
 .detail-intro{padding:clamp(72px,8vw,140px) 0 clamp(52px,5vw,80px);border:0}
