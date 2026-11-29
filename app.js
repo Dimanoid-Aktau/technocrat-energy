@@ -94,6 +94,19 @@ document.querySelectorAll('[data-chart]').forEach(box => {
   }, {rootMargin: '0px 0px -10%'}).observe(box);
 });
 
+/* ---------- spotlight на карточках контактов ---------- */
+document.querySelectorAll('.office').forEach(el => {
+  const g = document.createElement('div');
+  g.className = 'office-glow';
+  el.prepend(g);
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    g.style.background = 'radial-gradient(320px circle at ' +
+      (e.clientX - r.left) + 'px ' + (e.clientY - r.top) +
+      'px, rgba(255,176,32,.12), transparent 70%)';
+  });
+});
+
 /* ---------- форма заявок ---------- */
 const form = document.querySelector('form[data-ajax]');
 if (form) {

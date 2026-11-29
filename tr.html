@@ -74,8 +74,18 @@
     <div class="index-plate">
       <p class="summary"><b class="fig">101,6&nbsp;MW</b> kurulu güç, anahtar teslim
          gerçekleştirilen sekiz güneş enerjisi santralinde.</p>
-      <div class="chart" data-chart="kw" data-from="#solar .card[data-kw]"
+      <div class="chart" data-chart="kw" data-from=".kw-data .d"
            data-unit="kW" data-title="Güneş santrallerinin kurulu gücü, kW."></div>
+      <div class="kw-data" hidden>
+        <span class="d" data-kw="22027.59"><span class="place">Kayseri</span></span>
+        <span class="d" data-kw="21560.20"><span class="place">Aliağa</span></span>
+        <span class="d" data-kw="15830"><span class="place">Kovancılar</span></span>
+        <span class="d" data-kw="9347"><span class="place">Kozluk</span></span>
+        <span class="d" data-kw="9125.48"><span class="place">Balıkesir</span></span>
+        <span class="d" data-kw="8772.87"><span class="place">Bornova</span></span>
+        <span class="d" data-kw="8042.02"><span class="place">Uşak</span></span>
+        <span class="d" data-kw="6900.79"><span class="place">Çankırı</span></span>
+      </div>
     </div>
   </div>
 </div>
@@ -101,7 +111,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Enerji bağımsızlığı ve arz güvenliği</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Yaklaşık 6 yılda geri ödeme</li>
         </ul>
-        <a class="more" href="#solar">Projeleri görün
+        <a class="more" href="solar.html">Projeleri görün
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
@@ -116,7 +126,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Doğal kaynaklar üzerindeki yükün azalması</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>İstikrarlı kalite: ters ozmoz + SCADA</li>
         </ul>
-        <a class="more" href="#water">Projeleri görün
+        <a class="more" href="water.html">Projeleri görün
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
@@ -131,7 +141,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>25 yıl kullanım ömrü, 5 yıl garanti</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Isıtıcı eleman verimi %98'in üzerinde</li>
         </ul>
-        <a class="more" href="#heat">Üretimi görün
+        <a class="more" href="heat.html">Üretimi görün
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
@@ -140,7 +150,7 @@
 </section>
 
 <!-- ============ SLAT: GÜNEŞ ============ -->
-<div class="slat-hero" style="height:200svh" data-cover="img/solar-hero-1.jpg" data-reveal="img/solar-hero-2.jpg">
+<div class="slat-hero" id="solar" style="height:200svh" data-cover="img/solar-hero-1.jpg" data-reveal="img/solar-hero-2.jpg">
   <div class="slat-inner">
     <img class="slat-reveal-img" src="img/solar-hero-2.jpg" alt="Güneş paneli montajı" width="1920" height="1080" loading="lazy">
     <div class="slat-shade"></div>
@@ -152,103 +162,15 @@
           <h2 class="slat-title-a"><span>Güneş Enerji</span><span>Santralleri</span></h2>
           <h2 class="slat-title-b"><span>101,6 MW</span><span>Kurulu Güç</span></h2>
         </div>
+        <a class="slat-link" href="solar.html">Projeleri görün
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============ GÜNEŞ ============ -->
-<section id="solar">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2>8 santral. 101,6&nbsp;MW kurulu güç.</h2>
-      <p>Güneş panelleri modüler bir teknolojidir: sistem, fabrika çatısından arazi santraline kadar
-         gerçek yüke ve bütçeye göre kurulur. Aşağıda CW&nbsp;Energy ile birlikte gerçekleştirdiğimiz
-         projeler yer alıyor.</p>
-    </div>
-
-    <blockquote class="quote rv">
-      «CW Energy ile ortaklığımız kapsamında bir dizi güneş enerjisi santralini tasarladık ve
-      inşa ettik — projelendirmeden devreye almaya kadar.»
-    </blockquote>
-
-    <div class="grid g3">
-      <article class="card rv feature" data-kw="22027.59">
-        <img class="shot" src="img/s-kayseri.webp" alt="Kayseri'de fabrika çatısında 22 MW GES" loading="lazy" decoding="async">
-        <div class="big">22.027,59<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kayseri, fabrika</div>
-        <p>Şirketin en büyük tesisi; üretim sahasında anahtar teslim gerçekleştirildi.</p>
-        <div class="tags"><span class="tag ok">2.085 ağaç korundu</span><span class="tag">Anahtar teslim</span></div>
-      </article>
-
-      <article class="card rv" data-kw="21560.20">
-        <img class="shot" src="img/s-aliaga.webp" alt="Aliağa, İzmir'de çatı GES" loading="lazy" decoding="async">
-        <div class="big">21.560,20<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Aliağa, İzmir</div>
-        <p>Santral fabrika çatısına kuruldu — üretim için arazi ayrılmadı.</p>
-        <div class="tags"><span class="tag">Çatı GES</span></div>
-      </article>
-
-      <article class="card rv" data-kw="15830">
-        <img class="shot" src="img/s-elazig.webp" alt="Kovancılar, Elazığ'da arazi GES" loading="lazy" decoding="async">
-        <div class="big">15.830<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kovancılar, Elazığ</div>
-        <p>Yılda 24.537.492 kWh, günlük ortalama 67.220 kWh üretim. Tahmini geri ödeme ≈ 6 yıl.</p>
-        <div class="tags"><span class="tag ok">Arazi GES</span><span class="tag">13,3 ¢/kWh</span></div>
-      </article>
-
-      <article class="card rv" data-kw="9347">
-        <img class="shot" src="img/s-batman.webp" alt="Kozluk, Batman'da arazi GES" loading="lazy" decoding="async">
-        <div class="big">9.347<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kozluk, Batman</div>
-        <p>Yılda 14.487.850 kWh — yaklaşık 8.178 haneye yetecek yenilenebilir enerji.</p>
-        <div class="tags"><span class="tag">Arazi GES</span></div>
-      </article>
-
-      <article class="card rv" data-kw="9125.48">
-        <img class="shot" src="img/s-balikesir.webp" alt="Balıkesir'de GES" loading="lazy" decoding="async">
-        <div class="big">9.125,48<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Balıkesir</div>
-        <p>Her yıl 6.101.661 kg CO₂ salımını önlüyor.</p>
-        <div class="tags"><span class="tag ok">921 ağaç</span></div>
-      </article>
-
-      <article class="card rv" data-kw="8772.87">
-        <img class="shot" src="img/s-bornova.webp" alt="Bornova, İzmir'de çatı GES" loading="lazy" decoding="async">
-        <div class="big">8.772,87<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bornova, İzmir</div>
-        <p>Çatı santrali. Yılda 5.656.694 kg CO₂ atmosfere karışmıyor.</p>
-        <div class="tags"><span class="tag ok">854 ağaç</span></div>
-      </article>
-
-      <article class="card rv" data-kw="8042.02">
-        <img class="shot" src="img/s-usak.webp" alt="Uşak'ta arazi GES" loading="lazy" decoding="async">
-        <div class="big">8.042,02<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Uşak, merkez</div>
-        <p>Arazi santrali. Yılda 6.049.368 kg CO₂.</p>
-        <div class="tags"><span class="tag ok">913 ağaç</span></div>
-      </article>
-
-      <article class="card rv" data-kw="6900.79">
-        <img class="shot" src="img/s-cankiri.webp" alt="Çankırı'da fabrika çatısında GES" loading="lazy" decoding="async">
-        <div class="big">6.900,79<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Çankırı, fabrika</div>
-        <p>Çatı santrali. Yılda 4.061.032 kg CO₂.</p>
-        <div class="tags"><span class="tag ok">613 ağaç</span></div>
-      </article>
-
-      <article class="card rv invite">
-        <h3>Sıradaki tesis sizinki olabilir</h3>
-        <p>Elektrik faturanızı ve çatı alanınızı gönderin — güç ve geri ödeme hesabıyla size dönelim.</p>
-        <a class="more" href="#contacts">Hesap isteyin
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ============ SLAT: SU ============ -->
-<div class="slat-hero" style="height:200svh" data-cover="img/water-hero-1.jpg" data-reveal="img/water-hero-2.jpg">
+<div class="slat-hero" id="water" style="height:200svh" data-cover="img/water-hero-1.jpg" data-reveal="img/water-hero-2.jpg">
   <div class="slat-inner">
     <img class="slat-reveal-img" src="img/water-hero-2.jpg" alt="Arıtma sistemleri" width="1920" height="1080" loading="lazy">
     <div class="slat-shade"></div>
@@ -260,88 +182,15 @@
           <h2 class="slat-title-a"><span>Tuzdan Arındırma</span><span>ve Su Arıtma</span></h2>
           <h2 class="slat-title-b"><span>Temiz Su</span><span>Sanayi İçin</span></h2>
         </div>
+        <a class="slat-link" href="water.html">Projeleri görün
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============ SU ============ -->
-<section id="water">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2>Tuzlu kaynağı içme ve proses suyuna dönüştürüyoruz</h2>
-      <p>Ters ozmoz, ultrafiltrasyon, çok kademeli arıtma ve mobil konteyner sistemleri —
-         SCADA üzerinden izleme ve eksiksiz veri arşiviyle.</p>
-    </div>
-
-    <blockquote class="quote water rv">
-      «AVT Automation Engineering ve TAF Teknik Arıtma ile ortaklığımızda anahtar teslim
-      çözümler sunuyoruz — projelendirme ve ekipman tedarikinden devreye alma ve servise kadar.»
-    </blockquote>
-
-    <div class="grid g2">
-      <article class="card rv">
-        <img class="shot" src="img/w-evap.webp" alt="Çok etkili damıtma sistemi" loading="lazy" decoding="async">
-        <div class="big">−%45<em>enerji tüketimi</em></div>
-        <div class="place">ÇOK ETKİLİ DAMITMA SİSTEMİ</div>
-        <p>Damıtma çevrimine eklenen absorpsiyonlu ısı pompası enerji tüketimini ve deşarj
-           sıcaklığını düşürüyor; aynı enerjiyle %90 daha fazla temiz su üretiyor ve denizin
-           ısı dengesini koruyor.</p>
-        <div class="tags"><span class="tag ok">+%90 su verimi</span><span class="tag">Damıtma</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-ufro.webp" alt="Ultrafiltrasyon ve ters ozmoz üniteleri" loading="lazy" decoding="async">
-        <div class="big">115 + 92<em>m³/sa</em></div>
-        <div class="place">ULTRAFİLTRASYON + TERS OZMOZ</div>
-        <p>115 m³/sa kapasiteli iki UF hattı ve 92 m³/sa kapasiteli iki RO hattı. İzleme ve
-           kontrol IPC SCADA ile; geçmiş veri kaydı ve grafik oluşturma mümkün.</p>
-        <div class="tags"><span class="tag">SCADA</span><span class="tag">2 + 2 ünite</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-mobile.webp" alt="Mobil konteyner su arıtma sistemi" loading="lazy" decoding="async">
-        <div class="big">53 + 50<em>m³/sa</em></div>
-        <div class="place">MOBİL KONTEYNER SİSTEMLERİ</div>
-        <p>Bir konteynerde multimedya filtre ve iki kademeli RO, ikincisinde ultra saf su için
-           elektrodeiyonizasyon, üçüncüsünde havalandırmalı kimyasal dozajlama. Tümünde ısı
-           yalıtımı, yangın alarmı, özel zemin kaplaması ve klima.</p>
-        <div class="tags"><span class="tag">EDI</span><span class="tag">3 konteyner</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-uf6000.webp" alt="250 m³/sa kapasiteli ultrafiltrasyon sistemi" loading="lazy" decoding="async">
-        <div class="big">6.000<em>m³/gün</em></div>
-        <div class="place">ULTRAFİLTRASYON, 2014'TEN BERİ İŞLETMEDE</div>
-        <p>Otomotiv fabrikasında ters ozmoz öncesi 250 m³/sa ön arıtma. 0,1 µm hassasiyetle
-           filtrasyon: askıda katı madde, demir, mangan ve organik maddeler. Performans hâlâ
-           2014 proje değerlerinde.</p>
-        <div class="tags"><span class="tag ok">11 yıl kesintisiz çalışma</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-ro1920.webp" alt="Gıda üretimi için ters ozmoz sistemi" loading="lazy" decoding="async">
-        <div class="big">1.920<em>m³/gün</em></div>
-        <div class="place">GIDA ÜRETİMİ İÇİN UF + RO</div>
-        <p>Nehir suyu → çok katmanlı filtre, ZW1500 modülleri, aktif karbon → %75 verimle
-           80 m³/sa RO. Çıkış iletkenliği 50 µS'in altında.</p>
-        <div class="tags"><span class="tag">&lt; 50 µS</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-multi.webp" alt="Çok kademeli arıtmada demir-mangan filtreleri" loading="lazy" decoding="async">
-        <div class="big">3.250<em>m³/gün</em></div>
-        <div class="place">ÇOK KADEMELİ FİLTRASYON</div>
-        <p>135 m³/sa kapasiteli demir-mangan filtreleri 2013'ten beri 7/24 çalışıyor; artezyen
-           kaynağından TS266 standardında 11.826.000 m³ su üretildi.</p>
-        <div class="tags"><span class="tag ok">TS266</span><span class="tag">12 yıldır işletmede</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ============ SLAT: ISITMA ============ -->
-<div class="slat-hero" style="height:200svh" data-cover="img/heat-hero-1.jpg" data-reveal="img/heat-hero-2.jpg">
+<div class="slat-hero" id="heat" style="height:200svh" data-cover="img/heat-hero-1.jpg" data-reveal="img/heat-hero-2.jpg">
   <div class="slat-inner">
     <img class="slat-reveal-img" src="img/heat-hero-2.jpg" alt="Kuvars ısıtıcılar Yanartas" width="1920" height="1080" loading="lazy">
     <div class="slat-shade"></div>
@@ -353,61 +202,12 @@
           <h2 class="slat-title-a"><span>Kuvars</span><span>Isıtıcılar</span></h2>
           <h2 class="slat-title-b"><span>Konfor</span><span>Isıtma Teknolojisi</span></h2>
         </div>
+        <a class="slat-link" href="heat.html">Üretimi görün
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </div>
-
-<!-- ============ ISITMA ============ -->
-<section id="heat">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2>Yanartaş kuvars ısıtıcılar</h2>
-      <p>YANARTAŞ ile üretim ortaklığı: tasarım ve mühendislik bizden, endüstriyel kapasite
-         iş ortağımızdan. Her aşamada çok kademeli kalite kontrol.</p>
-    </div>
-
-    <img class="cover rv" src="img/heat-cover.webp" alt="Yanartaş kuvars ısıtıcı üretimi" loading="lazy" decoding="async">
-
-    <div class="feats rv">
-      <div class="feat"><h3>Sağlıklı iç ortam</h3><p>Havayı kurutmaz, sessiz çalışır.</p></div>
-      <div class="feat"><h3>Sağlam yapı</h3><p>Ana bileşenlerin uzun ömrü esas alındı.</p></div>
-      <div class="feat"><h3>25 yıl</h3><p>Rezistans dış ortamla temas etmediği için yıpranmaz.</p></div>
-      <div class="feat"><h3>5 yıl</h3><p>Ürün için doğrudan üretici sorumluluğu.</p></div>
-      <div class="feat"><h3>%98'in üzerinde</h3><p>Yüksek özdirençli krom-nikel eleman, zikzak sarım.</p></div>
-      <div class="feat"><h3>Erişilebilir</h3><p>Artık pahalı olmayan bir teknoloji.</p></div>
-    </div>
-
-    <div class="grid g2" style="margin-top:20px">
-      <article class="card rv">
-        <img class="shot" src="img/h-element.webp" alt="Zikzak sarımlı krom-nikel ısıtıcı eleman" loading="lazy" decoding="async">
-        <h3>Isıtıcı eleman</h3>
-        <p>Yüksek özdirençli, ısıya ve yüksek sıcaklığa dayanıklı krom-nikel eleman; verimi
-           %98'in üzerinde. Zikzak sarım, monolitik panelin tamamında eşit ısı akışı sağlıyor.
-           Rezistans dış ortamla temas etmiyor — öngörülen kullanım ömrü 25 yılı aşıyor.</p>
-      </article>
-      <article class="card rv">
-        <img class="shot" src="img/h-factory.webp" alt="Kuvars ısıtıcı üretim hattı" loading="lazy" decoding="async">
-        <h3>Üretim tesisi</h3>
-        <p>Çok modern donanım, nitelikli personel ve çok kademeli kalite kontrol sistemi.
-           Ürün gamı dünya ısıtma ekipmanı pazarı takip edilerek güncelleniyor ve uluslararası
-           standartlara uyuyor.</p>
-      </article>
-    </div>
-
-    <h3 class="rv" style="margin:0 0 20px">ÜRETİM AŞAMALARI</h3>
-    <div class="steps rv">
-      <div class="step"><i>01</i>Hammadde hazırlığı</div>
-      <div class="step"><i>02</i>Harç hazırlığı</div>
-      <div class="step"><i>03</i>Alüminyum çerçeve imalatı</div>
-      <div class="step"><i>04</i>Kalıplama ve kurutma</div>
-      <div class="step"><i>05</i>Kalibrasyon ve taşlama</div>
-      <div class="step"><i>06</i>Lazer kesim</div>
-      <div class="step"><i>07</i>Kalite kontrol</div>
-      <div class="step"><i>08</i>Paketleme</div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ İŞ ORTAKLARI ============ -->
 <section id="partners">

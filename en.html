@@ -74,8 +74,18 @@
     <div class="index-plate">
       <p class="summary"><b class="fig">101.6&nbsp;MW</b> of installed capacity across
          eight solar power plants, all delivered turnkey.</p>
-      <div class="chart" data-chart="kw" data-from="#solar .card[data-kw]"
+      <div class="chart" data-chart="kw" data-from=".kw-data .d"
            data-unit="kW" data-title="Solar plant capacity, kW."></div>
+      <div class="kw-data" hidden>
+        <span class="d" data-kw="22027.59"><span class="place">Kayseri</span></span>
+        <span class="d" data-kw="21560.20"><span class="place">Aliağa</span></span>
+        <span class="d" data-kw="15830"><span class="place">Kovancılar</span></span>
+        <span class="d" data-kw="9347"><span class="place">Kozluk</span></span>
+        <span class="d" data-kw="9125.48"><span class="place">Balıkesir</span></span>
+        <span class="d" data-kw="8772.87"><span class="place">Bornova</span></span>
+        <span class="d" data-kw="8042.02"><span class="place">Uşak</span></span>
+        <span class="d" data-kw="6900.79"><span class="place">Çankırı</span></span>
+      </div>
     </div>
   </div>
 </div>
@@ -101,7 +111,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Energy independence and supply reliability</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Payback in roughly 6 years</li>
         </ul>
-        <a class="more" href="#solar">View projects
+        <a class="more" href="solar.html">View projects
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
@@ -116,7 +126,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Less strain on natural sources</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Stable quality: reverse osmosis + SCADA</li>
         </ul>
-        <a class="more" href="#water">View projects
+        <a class="more" href="water.html">View projects
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
@@ -131,7 +141,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>25-year service life, 5-year warranty</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Heating element efficiency above 98%</li>
         </ul>
-        <a class="more" href="#heat">View manufacturing
+        <a class="more" href="heat.html">View manufacturing
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
@@ -140,7 +150,7 @@
 </section>
 
 <!-- ============ SLAT: SOLAR ============ -->
-<div class="slat-hero" style="height:200svh" data-cover="img/solar-hero-1.jpg" data-reveal="img/solar-hero-2.jpg">
+<div class="slat-hero" id="solar" style="height:200svh" data-cover="img/solar-hero-1.jpg" data-reveal="img/solar-hero-2.jpg">
   <div class="slat-inner">
     <img class="slat-reveal-img" src="img/solar-hero-2.jpg" alt="Solar panel installation" width="1920" height="1080" loading="lazy">
     <div class="slat-shade"></div>
@@ -152,103 +162,15 @@
           <h2 class="slat-title-a"><span>Solar Power</span><span>Plants</span></h2>
           <h2 class="slat-title-b"><span>101.6 MW</span><span>Installed Capacity</span></h2>
         </div>
+        <a class="slat-link" href="solar.html">View projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============ SOLAR ============ -->
-<section id="solar">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2>8 power plants. 101.6&nbsp;MW of installed capacity.</h2>
-      <p>Solar is a modular technology: the array is sized to the actual load and budget,
-         from a factory roof to a ground-mounted field. Below are the projects delivered
-         together with CW&nbsp;Energy.</p>
-    </div>
-
-    <blockquote class="quote rv">
-      "Together with CW Energy we have engineered and built a number of solar power plants —
-      from design through to commissioning."
-    </blockquote>
-
-    <div class="grid g3">
-      <article class="card rv feature" data-kw="22027.59">
-        <img class="shot" src="img/s-kayseri.webp" alt="22 MW solar plant at a factory in Kayseri" loading="lazy" decoding="async">
-        <div class="big">22,027.59<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kayseri, factory</div>
-        <p>The company's largest asset, delivered turnkey at a production site.</p>
-        <div class="tags"><span class="tag ok">2,085 trees saved</span><span class="tag">Turnkey</span></div>
-      </article>
-
-      <article class="card rv" data-kw="21560.20">
-        <img class="shot" src="img/s-aliaga.webp" alt="Rooftop solar plant in Aliağa, İzmir" loading="lazy" decoding="async">
-        <div class="big">21,560.20<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Aliağa, İzmir</div>
-        <p>Mounted on the factory roof — no land taken out of use for generation.</p>
-        <div class="tags"><span class="tag">Rooftop PV</span></div>
-      </article>
-
-      <article class="card rv" data-kw="15830">
-        <img class="shot" src="img/s-elazig.webp" alt="Ground-mounted solar plant in Kovancılar, Elazığ" loading="lazy" decoding="async">
-        <div class="big">15,830<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kovancılar, Elazığ</div>
-        <p>24,537,492 kWh per year, averaging 67,220 kWh a day. Estimated payback ≈ 6 years.</p>
-        <div class="tags"><span class="tag ok">Ground-mounted</span><span class="tag">13.3 ¢/kWh</span></div>
-      </article>
-
-      <article class="card rv" data-kw="9347">
-        <img class="shot" src="img/s-batman.webp" alt="Ground-mounted solar plant in Kozluk, Batman" loading="lazy" decoding="async">
-        <div class="big">9,347<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kozluk, Batman</div>
-        <p>14,487,850 kWh per year — enough for roughly 8,178 households.</p>
-        <div class="tags"><span class="tag">Ground-mounted</span></div>
-      </article>
-
-      <article class="card rv" data-kw="9125.48">
-        <img class="shot" src="img/s-balikesir.webp" alt="Solar plant in Balıkesir province" loading="lazy" decoding="async">
-        <div class="big">9,125.48<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Balıkesir</div>
-        <p>Prevents 6,101,661 kg of CO₂ emissions every year.</p>
-        <div class="tags"><span class="tag ok">921 trees</span></div>
-      </article>
-
-      <article class="card rv" data-kw="8772.87">
-        <img class="shot" src="img/s-bornova.webp" alt="Rooftop solar plant in Bornova, İzmir" loading="lazy" decoding="async">
-        <div class="big">8,772.87<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bornova, İzmir</div>
-        <p>Rooftop plant. 5,656,694 kg of CO₂ kept out of the atmosphere each year.</p>
-        <div class="tags"><span class="tag ok">854 trees</span></div>
-      </article>
-
-      <article class="card rv" data-kw="8042.02">
-        <img class="shot" src="img/s-usak.webp" alt="Ground-mounted solar plant in Uşak" loading="lazy" decoding="async">
-        <div class="big">8,042.02<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Uşak, central district</div>
-        <p>Ground-mounted plant. 6,049,368 kg of CO₂ per year.</p>
-        <div class="tags"><span class="tag ok">913 trees</span></div>
-      </article>
-
-      <article class="card rv" data-kw="6900.79">
-        <img class="shot" src="img/s-cankiri.webp" alt="Rooftop solar plant at a factory in Çankırı" loading="lazy" decoding="async">
-        <div class="big">6,900.79<em>kW</em></div>
-        <div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Çankırı, factory</div>
-        <p>Rooftop plant. 4,061,032 kg of CO₂ per year.</p>
-        <div class="tags"><span class="tag ok">613 trees</span></div>
-      </article>
-
-      <article class="card rv invite">
-        <h3>Your site could be next</h3>
-        <p>Send us an electricity bill and your roof area — we'll come back with capacity and payback figures.</p>
-        <a class="more" href="#contacts">Request a calculation
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ============ SLAT: WATER ============ -->
-<div class="slat-hero" style="height:200svh" data-cover="img/water-hero-1.jpg" data-reveal="img/water-hero-2.jpg">
+<div class="slat-hero" id="water" style="height:200svh" data-cover="img/water-hero-1.jpg" data-reveal="img/water-hero-2.jpg">
   <div class="slat-inner">
     <img class="slat-reveal-img" src="img/water-hero-2.jpg" alt="Desalination systems" width="1920" height="1080" loading="lazy">
     <div class="slat-shade"></div>
@@ -260,88 +182,15 @@
           <h2 class="slat-title-a"><span>Desalination</span><span>& Water Treatment</span></h2>
           <h2 class="slat-title-b"><span>Clean Water</span><span>for Industry</span></h2>
         </div>
+        <a class="slat-link" href="water.html">View projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============ WATER ============ -->
-<section id="water">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2>Turning a salt resource into drinking and process water</h2>
-      <p>Reverse osmosis, ultrafiltration, multi-stage filtration and mobile containerised
-         plants — supervised through SCADA with a full history of readings.</p>
-    </div>
-
-    <blockquote class="quote water rv">
-      "Together with AVT Automation Engineering and TAF Teknik Arıtma we deliver turnkey
-      solutions — from engineering and equipment supply to commissioning and service."
-    </blockquote>
-
-    <div class="grid g2">
-      <article class="card rv">
-        <img class="shot" src="img/w-evap.webp" alt="Multi-effect desalination system" loading="lazy" decoding="async">
-        <div class="big">−45%<em>energy use</em></div>
-        <div class="place">MULTI-EFFECT DESALINATION SYSTEM</div>
-        <p>An absorption heat pump in the distillation cycle cuts energy consumption and the
-           temperature of the cooling discharge, yielding 90% more clean water at the same
-           energy input while preserving the sea's thermal balance.</p>
-        <div class="tags"><span class="tag ok">+90% water output</span><span class="tag">Distillation</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-ufro.webp" alt="Ultrafiltration and reverse osmosis units" loading="lazy" decoding="async">
-        <div class="big">115 + 92<em>m³/h</em></div>
-        <div class="place">ULTRAFILTRATION + REVERSE OSMOSIS</div>
-        <p>Two UF lines rated 115 m³/h and two RO lines rated 92 m³/h. Control and monitoring
-           via IPC SCADA, with historical logging and charting.</p>
-        <div class="tags"><span class="tag">SCADA</span><span class="tag">2 + 2 units</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-mobile.webp" alt="Mobile containerised water treatment plant" loading="lazy" decoding="async">
-        <div class="big">53 + 50<em>m³/h</em></div>
-        <div class="place">MOBILE CONTAINERISED PLANTS</div>
-        <p>A multimedia filter and two-stage RO in the first container, electrodeionisation for
-           ultrapure water in the second, ventilated chemical dosing in the third. Thermal
-           insulation, fire alarm, flooring and air conditioning throughout.</p>
-        <div class="tags"><span class="tag">EDI</span><span class="tag">3 containers</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-uf6000.webp" alt="Ultrafiltration system rated 250 m³/h" loading="lazy" decoding="async">
-        <div class="big">6,000<em>m³/day</em></div>
-        <div class="place">ULTRAFILTRATION, IN SERVICE SINCE 2014</div>
-        <p>250 m³/h of pre-treatment ahead of reverse osmosis at an automotive plant.
-           Filtration down to 0.1 µm: suspended solids, iron, manganese and organics.
-           Output still matches the 2014 design figures.</p>
-        <div class="tags"><span class="tag ok">11 years of continuous operation</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-ro1920.webp" alt="Reverse osmosis system for food production" loading="lazy" decoding="async">
-        <div class="big">1,920<em>m³/day</em></div>
-        <div class="place">UF + RO FOR FOOD PRODUCTION</div>
-        <p>River water → multilayer filter, ZW1500 modules, activated carbon → RO at 80 m³/h
-           with 75% recovery. Conductivity below 50 µS at the outlet.</p>
-        <div class="tags"><span class="tag">&lt; 50 µS</span></div>
-      </article>
-
-      <article class="card rv">
-        <img class="shot" src="img/w-multi.webp" alt="Iron and manganese filters for multi-stage treatment" loading="lazy" decoding="async">
-        <div class="big">3,250<em>m³/day</em></div>
-        <div class="place">MULTI-STAGE FILTRATION</div>
-        <p>Iron and manganese filters rated 135 m³/h have run 24/7 since 2013, producing
-           11,826,000 m³ of water to the TS266 standard from an artesian source.</p>
-        <div class="tags"><span class="tag ok">TS266</span><span class="tag">12 years in service</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ============ SLAT: HEATING ============ -->
-<div class="slat-hero" style="height:200svh" data-cover="img/heat-hero-1.jpg" data-reveal="img/heat-hero-2.jpg">
+<div class="slat-hero" id="heat" style="height:200svh" data-cover="img/heat-hero-1.jpg" data-reveal="img/heat-hero-2.jpg">
   <div class="slat-inner">
     <img class="slat-reveal-img" src="img/heat-hero-2.jpg" alt="Quartz heaters Yanartas" width="1920" height="1080" loading="lazy">
     <div class="slat-shade"></div>
@@ -353,61 +202,12 @@
           <h2 class="slat-title-a"><span>Quartz</span><span>Heaters</span></h2>
           <h2 class="slat-title-b"><span>Comfort</span><span>Heating Technology</span></h2>
         </div>
+        <a class="slat-link" href="heat.html">View production
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </div>
-
-<!-- ============ HEATING ============ -->
-<section id="heat">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2>Yanartas quartz heaters</h2>
-      <p>A manufacturing alliance with YANARTAS: our engineering and design, our partner's
-         industrial capacity. Multi-level quality control at every stage.</p>
-    </div>
-
-    <img class="cover rv" src="img/heat-cover.webp" alt="Yanartas quartz heater production" loading="lazy" decoding="async">
-
-    <div class="feats rv">
-      <div class="feat"><h3>Healthy indoor climate</h3><p>They don't dry the air and run silently.</p></div>
-      <div class="feat"><h3>Rugged construction</h3><p>Built around the longevity of the core components.</p></div>
-      <div class="feat"><h3>25 years</h3><p>The element never touches the outside environment, so it doesn't degrade.</p></div>
-      <div class="feat"><h3>5 years</h3><p>Direct manufacturer liability for the product.</p></div>
-      <div class="feat"><h3>Above 98%</h3><p>High-resistivity chrome-nickel element in a zigzag layout.</p></div>
-      <div class="feat"><h3>Affordable</h3><p>A technology that has stopped being expensive.</p></div>
-    </div>
-
-    <div class="grid g2" style="margin-top:20px">
-      <article class="card rv">
-        <img class="shot" src="img/h-element.webp" alt="Chrome-nickel heating element in a zigzag layout" loading="lazy" decoding="async">
-        <h3>Heating element</h3>
-        <p>A heat-resistant chrome-nickel element with high resistivity and over 98% efficiency.
-           The zigzag layout spreads heat evenly across the monolithic panel. The element never
-           contacts the outside environment — its rated service life exceeds 25 years.</p>
-      </article>
-      <article class="card rv">
-        <img class="shot" src="img/h-factory.webp" alt="Quartz heater production floor" loading="lazy" decoding="async">
-        <h3>Manufacturing site</h3>
-        <p>State-of-the-art equipment, qualified staff and multi-level quality control.
-           The range is updated in step with the global heating equipment market and meets
-           international standards.</p>
-      </article>
-    </div>
-
-    <h3 class="rv" style="margin:0 0 20px">MANUFACTURING STAGES</h3>
-    <div class="steps rv">
-      <div class="step"><i>01</i>Raw material preparation</div>
-      <div class="step"><i>02</i>Mix preparation</div>
-      <div class="step"><i>03</i>Aluminium frame fabrication</div>
-      <div class="step"><i>04</i>Moulding and drying</div>
-      <div class="step"><i>05</i>Calibration and grinding</div>
-      <div class="step"><i>06</i>Laser cutting</div>
-      <div class="step"><i>07</i>Quality control</div>
-      <div class="step"><i>08</i>Packaging</div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ PARTNERS ============ -->
 <section id="partners">
