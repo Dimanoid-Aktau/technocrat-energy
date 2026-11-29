@@ -9,7 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>
+  .rv{opacity:1!important;transform:none!important}
+  .slat-hero{height:100svh}
+  .slat-title-a{display:none}
+  .slat-title-b{opacity:1!important;transform:none!important}
+</style></noscript>
 </head>
 <body>
 
@@ -134,6 +139,24 @@
   </div>
 </section>
 
+<!-- ============ SLAT: СОЛНЦЕ ============ -->
+<div class="slat-hero" style="height:200svh" data-cover="img/solar-hero-1.jpg" data-reveal="img/solar-hero-2.jpg">
+  <div class="slat-inner">
+    <img class="slat-reveal-img" src="img/solar-hero-2.jpg" alt="Монтаж солнечных панелей" width="1920" height="1080" loading="lazy">
+    <div class="slat-shade"></div>
+    <div class="slat-grad"></div>
+    <div class="slat-copy">
+      <div class="wrap">
+        <p class="slat-kicker">Technocrat Energy &times; CW Energy</p>
+        <div class="slat-titles">
+          <h2 class="slat-title-a"><span>Солнечные</span><span>электростанции</span></h2>
+          <h2 class="slat-title-b"><span>101,6 МВт</span><span>введённой мощности</span></h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ СОЛНЦЕ ============ -->
 <section id="solar">
   <div class="wrap">
@@ -223,6 +246,24 @@
   </div>
 </section>
 
+<!-- ============ SLAT: ВОДА ============ -->
+<div class="slat-hero" style="height:200svh" data-cover="img/water-hero-1.jpg" data-reveal="img/water-hero-2.jpg">
+  <div class="slat-inner">
+    <img class="slat-reveal-img" src="img/water-hero-2.jpg" alt="Системы опреснения воды" width="1920" height="1080" loading="lazy">
+    <div class="slat-shade"></div>
+    <div class="slat-grad"></div>
+    <div class="slat-copy">
+      <div class="wrap">
+        <p class="slat-kicker">Technocrat Energy</p>
+        <div class="slat-titles">
+          <h2 class="slat-title-a"><span>Опреснение</span><span>и водоподготовка</span></h2>
+          <h2 class="slat-title-b"><span>Чистая вода</span><span>для промышленности</span></h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ ВОДА ============ -->
 <section id="water">
   <div class="wrap">
@@ -296,6 +337,24 @@
     </div>
   </div>
 </section>
+
+<!-- ============ SLAT: ТЕПЛО ============ -->
+<div class="slat-hero" style="height:200svh" data-cover="img/heat-hero-1.jpg" data-reveal="img/heat-hero-2.jpg">
+  <div class="slat-inner">
+    <img class="slat-reveal-img" src="img/heat-hero-2.jpg" alt="Кварцевые обогреватели Yanartas" width="1920" height="1080" loading="lazy">
+    <div class="slat-shade"></div>
+    <div class="slat-grad"></div>
+    <div class="slat-copy">
+      <div class="wrap">
+        <p class="slat-kicker">Technocrat Energy &times; Yanartas</p>
+        <div class="slat-titles">
+          <h2 class="slat-title-a"><span>Кварцевые</span><span>обогреватели</span></h2>
+          <h2 class="slat-title-b"><span>Технология</span><span>комфортного тепла</span></h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ============ ТЕПЛО ============ -->
 <section id="heat">
@@ -470,5 +529,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="slat-shutter.js"></script>
 </body>
 </html>
