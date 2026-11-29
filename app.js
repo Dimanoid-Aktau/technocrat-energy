@@ -17,14 +17,8 @@ burger.addEventListener('click', () => {
 });
 menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.classList.remove('open'); });
 
-/* ---------- появление блоков ---------- */
-const io = new IntersectionObserver(es => {
-  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {rootMargin: '0px 0px -8%'});
-document.querySelectorAll('.rv').forEach((el, i) => {
-  el.style.transitionDelay = (i % 3) * 70 + 'ms';
-  io.observe(el);
-});
+/* Выездов блоков при прокрутке здесь намеренно нет: одно продуманное
+   движение в первом экране читается лучше, чем эффект на каждом разделе. */
 
 /* ---------- числа ---------- */
 const fmt = (n, d) => n.toLocaleString(LANG, {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -43,20 +37,25 @@ function parseFigure(text) {
   return isNaN(num) ? null : {num, dec: at === -1 ? 0 : raw.length - at - 1, tail: m[2]};
 }
 
-/* ---------- счётчики в первом экране ---------- */
-document.querySelectorAll('.stat b').forEach(el => {
+/* ---------- счётчик суммарной мощности ---------- */
+document.querySelectorAll('.index-plate .fig').forEach(el => {
   const f = parseFigure(el.textContent.trim());
   if (!f) return;
   if (CALM) { el.textContent = fmt(f.num, f.dec) + f.tail; return; }
-  const t0 = performance.now(), dur = 1100;
-  el.textContent = fmt(0, f.dec) + f.tail;
+  let t0 = 0;
+  const dur = 1100;
   const step = t => {
+    if (!t0) t0 = t;
     const p = Math.min(1, (t - t0) / dur);
     el.textContent = fmt(f.num * (1 - Math.pow(1 - p, 3)), f.dec) + f.tail;
     if (p < 1) requestAnimationFrame(step);
   };
+  // Обнуляем только в момент старта: иначе ниже сгиба цифра так и висит «0».
   new IntersectionObserver((es, ob) => {
-    if (es[0].isIntersecting) { requestAnimationFrame(step); ob.disconnect(); }
+    if (!es[0].isIntersecting) return;
+    ob.disconnect();
+    el.textContent = fmt(0, f.dec) + f.tail;
+    requestAnimationFrame(step);
   }).observe(el);
 });
 

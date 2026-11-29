@@ -7,7 +7,7 @@
 <meta name="description" content="Turnkey solar power plants, seawater desalination and quartz heater manufacturing. Over 101 MW of installed capacity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -22,12 +22,12 @@
       <span>TECHNOCRAT<em>&nbsp;ENERGY</em></span>
     </a>
     <ul id="menu">
-      <li><a href="#directions">SERVICES</a></li>
-      <li><a href="#solar">SOLAR</a></li>
-      <li><a href="#water">WATER</a></li>
-      <li><a href="#heat">HEATING</a></li>
-      <li><a href="#partners">PARTNERS</a></li>
-      <li><a href="#contacts">CONTACT</a></li>
+      <li><a href="#directions">What we do</a></li>
+      <li><a href="#solar">Solar plants</a></li>
+      <li><a href="#water">Water treatment</a></li>
+      <li><a href="#heat">Heaters</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#contacts">Contact</a></li>
     </ul>
     <div class="lang">
       <a href="index.html">RU</a>
@@ -49,29 +49,28 @@
 <div class="hero" id="top">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow"><i></i>INTERNATIONAL ENERGY COMPANY</span>
-    <h1>
-      <span>ENERGY</span>
-      <span>MANUFACTURING</span>
-      <span class="accent">INFRASTRUCTURE</span>
-    </h1>
-    <p class="lead">
-      We design, build and service solar power plants, desalination and water treatment
-      systems, and manufacture quartz heaters. Full cycle — from the first calculation
-      to commissioning.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#contacts">
-        Request a calculation
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="#solar">Completed projects</a>
+    <div>
+      <h1>
+        <span>Energy</span>
+        <span>Manufacturing</span>
+        <span>Infrastructure</span>
+      </h1>
+      <p class="lead">
+        We design, build and service solar power plants, desalination and water treatment
+        systems, and manufacture quartz heaters. Full cycle — from the first calculation
+        to commissioning.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contacts">Request a calculation</a>
+        <a class="btn btn-ghost" href="#solar">Completed projects</a>
+      </div>
     </div>
-    <div class="stats">
-      <div class="stat"><b>101.6&nbsp;MW</b><small>TOTAL SOLAR CAPACITY</small></div>
-      <div class="stat"><b>8</b><small>TURNKEY POWER PLANTS</small></div>
-      <div class="stat"><b>6,000&nbsp;m³</b><small>WATER TREATED PER DAY</small></div>
-      <div class="stat"><b>25&nbsp;years</b><small>HEATER SERVICE LIFE</small></div>
+
+    <div class="index-plate">
+      <p class="summary"><b class="fig">101.6&nbsp;MW</b> of installed capacity across
+         eight solar power plants, all delivered turnkey.</p>
+      <div class="chart" data-chart="kw" data-from="#solar .card[data-kw]"
+           data-unit="kW" data-title="Solar plant capacity, kW."></div>
     </div>
   </div>
 </div>
@@ -80,13 +79,12 @@
 <section id="directions">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="kicker">WHAT WE DO</p>
       <h2>Three divisions, one approach — turnkey</h2>
       <p>We don't resell equipment. We size it, engineer it, install it and support the asset for its entire service life.</p>
     </div>
     <div class="dirs">
 
-      <article class="dir rv" style="--c:var(--solar)">
+      <article class="dir rv" style="--c:var(--accent)">
         <img class="shot" src="img/solar-cover.webp" alt="Solar panels at a Technocrat Energy site" loading="lazy" decoding="async">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="24" cy="16" r="7"/><path d="M24 3v3M24 26v3M11 16H8M40 16h-3M14.8 6.8 12.7 4.7M35.2 6.8l2.1-2.1"/>
@@ -102,7 +100,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
-      <article class="dir rv" style="--c:var(--water)">
+      <article class="dir rv" style="--c:var(--mark-water)">
         <img class="shot" src="img/water-cover.webp" alt="Seawater desalination" loading="lazy" decoding="async">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M24 4s12 13 12 21a12 12 0 0 1-24 0C12 17 24 4 24 4Z"/><path d="M18 27a6 6 0 0 0 6 6"/>
@@ -117,7 +115,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
 
-      <article class="dir rv" style="--c:var(--heat)">
+      <article class="dir rv" style="--c:var(--mark-heat)">
         <img class="shot" src="img/h-product.webp" alt="Yanartas quartz heater" loading="lazy" decoding="async">
         <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="7" y="11" width="34" height="26" rx="3"/><path d="M15 19v10M24 19v10M33 19v10"/>
@@ -137,10 +135,9 @@
 </section>
 
 <!-- ============ SOLAR ============ -->
-<section id="solar" style="background:linear-gradient(180deg,transparent,rgba(255,176,32,.04),transparent)">
+<section id="solar">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="kicker solar">SOLAR POWER</p>
       <h2>8 power plants. 101.6&nbsp;MW of installed capacity.</h2>
       <p>Solar is a modular technology: the array is sized to the actual load and budget,
          from a factory roof to a ground-mounted field. Below are the projects delivered
@@ -151,15 +148,6 @@
       "Together with CW Energy we have engineered and built a number of solar power plants —
       from design through to commissioning."
     </blockquote>
-
-    <div class="chart-box rv">
-      <div class="chart-head">
-        <h3>Capacity by site</h3>
-        <span>kW · ranked</span>
-      </div>
-      <div class="chart" data-chart="kw" data-from="#solar .card[data-kw]"
-           data-unit="kW" data-title="Solar plant capacity, kW."></div>
-    </div>
 
     <div class="grid g3">
       <article class="card rv feature" data-kw="22027.59">
@@ -226,10 +214,10 @@
         <div class="tags"><span class="tag ok">613 trees</span></div>
       </article>
 
-      <article class="card rv" style="display:flex;flex-direction:column;justify-content:center;background:var(--solar-soft);border-color:rgba(255,176,32,.3)">
-        <h3 style="color:var(--solar)">Your site could be next</h3>
+      <article class="card rv invite">
+        <h3>Your site could be next</h3>
         <p>Send us an electricity bill and your roof area — we'll come back with capacity and payback figures.</p>
-        <a class="more" href="#contacts" style="--c:var(--solar);margin-top:16px">Request a calculation
+        <a class="more" href="#contacts">Request a calculation
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
@@ -237,10 +225,9 @@
 </section>
 
 <!-- ============ WATER ============ -->
-<section id="water" style="background:linear-gradient(180deg,transparent,rgba(54,197,240,.04),transparent)">
+<section id="water">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="kicker water">DESALINATION &amp; WATER TREATMENT</p>
       <h2>Turning a salt resource into drinking and process water</h2>
       <p>Reverse osmosis, ultrafiltration, multi-stage filtration and mobile containerised
          plants — supervised through SCADA with a full history of readings.</p>
@@ -313,10 +300,9 @@
 </section>
 
 <!-- ============ HEATING ============ -->
-<section id="heat" style="background:linear-gradient(180deg,transparent,rgba(255,106,61,.04),transparent)">
+<section id="heat">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="kicker heat">IN-HOUSE MANUFACTURING</p>
       <h2>Yanartas quartz heaters</h2>
       <p>A manufacturing alliance with YANARTAS: our engineering and design, our partner's
          industrial capacity. Multi-level quality control at every stage.</p>
@@ -325,12 +311,12 @@
     <img class="cover rv" src="img/heat-cover.webp" alt="Yanartas quartz heater production" loading="lazy" decoding="async">
 
     <div class="feats rv">
-      <div class="feat"><div class="n">01 — ELEGANCE</div><h3>Healthy indoor climate</h3><p>They don't dry the air and run silently.</p></div>
-      <div class="feat"><div class="n">02 — DURABILITY</div><h3>Rugged construction</h3><p>Built around the longevity of the core components.</p></div>
-      <div class="feat"><div class="n">03 — SERVICE LIFE</div><h3>25 years</h3><p>The element never touches the outside environment, so it doesn't degrade.</p></div>
-      <div class="feat"><div class="n">04 — WARRANTY</div><h3>5 years</h3><p>Direct manufacturer liability for the product.</p></div>
-      <div class="feat"><div class="n">05 — EFFICIENCY</div><h3>Above 98%</h3><p>High-resistivity chrome-nickel element in a zigzag layout.</p></div>
-      <div class="feat"><div class="n">06 — PRICE</div><h3>Affordable</h3><p>A technology that has stopped being expensive.</p></div>
+      <div class="feat"><h3>Healthy indoor climate</h3><p>They don't dry the air and run silently.</p></div>
+      <div class="feat"><h3>Rugged construction</h3><p>Built around the longevity of the core components.</p></div>
+      <div class="feat"><h3>25 years</h3><p>The element never touches the outside environment, so it doesn't degrade.</p></div>
+      <div class="feat"><h3>5 years</h3><p>Direct manufacturer liability for the product.</p></div>
+      <div class="feat"><h3>Above 98%</h3><p>High-resistivity chrome-nickel element in a zigzag layout.</p></div>
+      <div class="feat"><h3>Affordable</h3><p>A technology that has stopped being expensive.</p></div>
     </div>
 
     <div class="grid g2" style="margin-top:20px">
@@ -350,7 +336,7 @@
       </article>
     </div>
 
-    <h3 class="rv" style="margin:52px 0 18px;font-size:16px;letter-spacing:.14em;color:var(--muted)">MANUFACTURING STAGES</h3>
+    <h3 class="rv" style="margin:0 0 20px">MANUFACTURING STAGES</h3>
     <div class="steps rv">
       <div class="step"><i>01</i>Raw material preparation</div>
       <div class="step"><i>02</i>Mix preparation</div>
@@ -368,7 +354,6 @@
 <section id="partners">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="kicker">PARTNER NETWORK</p>
       <h2>We work with companies that stand behind the result</h2>
       <p>Long-term relationships with companies of every size — from local suppliers to
          international corporations. That lets us assemble complete solutions and adapt
@@ -380,17 +365,16 @@
       <div class="logo">TAF&nbsp;TEKNİK&nbsp;ARITMA<small>Water treatment</small></div>
       <div class="logo">YANARTAŞ<small>Heater manufacturing</small></div>
     </div>
-    <p class="rv" style="color:var(--muted);margin-top:26px">
-      Interested in partnership or sponsorship? <a href="#contacts" style="color:var(--solar);font-weight:600">Get in touch</a>.
+    <p class="rv" style="color:var(--ink-2);margin-top:26px">
+      Interested in partnership or sponsorship? <a href="#contacts" style="border-bottom:1px solid var(--accent)">Get in touch</a>.
     </p>
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section id="contacts" style="background:var(--bg-2);border-top:1px solid var(--line)">
+<section id="contacts">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="kicker">CONTACT</p>
       <h2>Tell us about the project — we'll come back with numbers</h2>
       <p>To keep a mutually useful dialogue going and exchange current information,
          reach us whichever way suits you.</p>
