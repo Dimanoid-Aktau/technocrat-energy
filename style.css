@@ -85,6 +85,7 @@ header.solid{background:rgba(14,19,24,.96);border-bottom-color:var(--rule)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px}
 .brand .mark{width:23px;height:23px;flex:none}
 .brand em{font-style:normal;color:var(--ink-2)}
+.logo-img{height:32px;width:auto;display:block}
 
 .nav ul{
   display:flex;gap:clamp(16px,1.9vw,30px);list-style:none;margin:0 0 0 auto;padding:0;
