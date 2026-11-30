@@ -300,7 +300,7 @@ form .btn{width:100%;margin-top:6px}
 .chat-link-wa{background:#25d366;color:#fff}
 .chat-link-fb{background:#1877f2;color:#fff}
 .chat-link-ig{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);color:#fff}
-.chat-link-up{background:var(--ground-2);color:var(--ink);border:1px solid var(--rule-strong)}
+.chat-link-up{background:var(--accent);color:var(--accent-ink)}
 @media(max-width:460px){#chat-widget{bottom:16px;right:16px}}
 
 /* ---------- подвал ---------- */
