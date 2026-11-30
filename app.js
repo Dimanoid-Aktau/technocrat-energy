@@ -148,11 +148,16 @@ if (form) {
     '</div>' +
     '<button id="chat-toggle" aria-label="Открыть контакты" aria-expanded="false">' +
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-    '</button>' +
-    '<a id="scroll-top" class="chat-link chat-link-up" href="#" aria-label="Наверх">' +
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>' +
-    '</a>';
+    '</button>';
   document.body.appendChild(w);
+
+  var up = document.createElement('a');
+  up.id = 'scroll-top';
+  up.className = 'chat-link chat-link-up';
+  up.href = '#';
+  up.setAttribute('aria-label', 'Наверх');
+  up.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(up);
 
   var toggle = document.getElementById('chat-toggle');
   var links  = document.getElementById('chat-links');
@@ -163,7 +168,7 @@ if (form) {
     toggle.setAttribute('aria-expanded', String(open));
   });
 
-  document.getElementById('scroll-top').addEventListener('click', function (e) {
+  up.addEventListener('click', function (e) {
     e.preventDefault();
     scrollTo({ top: 0, behavior: 'smooth' });
   });
