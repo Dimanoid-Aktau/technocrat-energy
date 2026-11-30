@@ -156,7 +156,8 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 .dirs,.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g2,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .feats{grid-template-columns:repeat(3,minmax(0,1fr))}
-.logos,.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.logos{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 
 .dir,.card,.feat,.step,.logo,.office,form{
   background:var(--ground-2);border:1px solid var(--rule);
@@ -245,7 +246,10 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 .step i{font-style:normal;flex:none;font-variant-numeric:tabular-nums;font-weight:600;font-size:16px;color:var(--ink-3)}
 
 /* ---------- партнёры ---------- */
-.logo{padding:40px 30px;font-size:18px;font-weight:600}
+.logo{padding:44px 36px;font-size:19px;font-weight:600;display:flex;flex-direction:column;align-items:flex-start}
+/* fixed box keeps the names on one line whatever each logo's proportions are */
+.logo-mark{width:100%;max-width:210px;height:64px;object-fit:contain;object-position:left center;margin-bottom:30px;opacity:.9;transition:opacity .2s}
+.logo:hover .logo-mark{opacity:1}
 .logo small{display:block;font-size:16px;font-weight:400;color:var(--ink-3);margin-top:10px;line-height:1.5}
 
 .cover{width:100%;height:clamp(240px,32vw,460px);object-fit:cover;margin-bottom:clamp(44px,5vw,68px)}
