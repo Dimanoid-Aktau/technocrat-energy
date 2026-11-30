@@ -106,15 +106,13 @@ header.solid{background:rgba(14,19,24,.96);border-bottom-color:var(--rule)}
 
 /* ---------- первый экран ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:168px 0 104px}
-.hero-bg{position:absolute;inset:0;z-index:0;background:#0b1015 url(img/hero.webp) center/cover no-repeat}
-.hero-bg::before{
-  content:"";position:absolute;inset:0;
+video.hero-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;background:#0b1015}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:0;
   background:linear-gradient(104deg,rgba(11,15,20,.94) 0%,rgba(11,15,20,.80) 46%,rgba(11,15,20,.56) 100%);
 }
 .hero .wrap{
-  position:relative;z-index:1;
-  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
-  gap:clamp(48px,7vw,112px);align-items:center;width:100%;
+  position:relative;z-index:1;width:100%;
 }
 .hero h1 span{display:block}
 .lead{
@@ -137,20 +135,6 @@ header.solid{background:rgba(14,19,24,.96);border-bottom-color:var(--rule)}
 .btn[disabled]{opacity:.5;cursor:default}
 .btn svg{display:none}
 
-/* ---------- паспорт портфеля ---------- */
-.index-plate{
-  background:rgba(13,18,23,.78);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--rule);padding:clamp(26px,3vw,40px);
-}
-.index-plate .summary{
-  font-size:16px;color:var(--ink-2);margin:0 0 30px;
-  padding-bottom:26px;border-bottom:1px solid var(--rule);line-height:1.6;
-}
-.index-plate .summary b{
-  display:block;color:var(--ink);font-size:clamp(34px,3.4vw,46px);
-  line-height:1.1;margin-bottom:12px;font-weight:700;letter-spacing:-.02em;
-}
 
 /* ---------- разделы ---------- */
 section{padding:clamp(92px,10vw,176px) 0;position:relative;border-top:1px solid var(--rule)}
@@ -232,9 +216,6 @@ section{padding:clamp(92px,10vw,176px) 0;position:relative;border-top:1px solid 
   padding:15px 0;border-bottom:1px solid var(--rule);
 }
 .bar-row:first-child{border-top:1px solid var(--rule)}
-/* в первом экране плита уже, поэтому названиям нужна доля побольше */
-.index-plate .bar-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr) auto;gap:18px}
-.index-plate .bar-val{min-width:76px}
 .bar-name{font-size:16px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-track{position:relative;height:12px;background:rgba(140,160,185,.11)}
 .bar-fill{display:block;height:100%;width:0;background:var(--mark);transition:width .8s cubic-bezier(.22,.7,.3,1)}
@@ -320,7 +301,7 @@ footer{border-top:1px solid var(--rule);padding:72px 0 48px;background:var(--gro
   color:#fff;margin:0;transition:opacity .4s,transform .5s cubic-bezier(.42,0,0,1);
 }
 .slat-title-a span,.slat-title-b span{display:block}
-.slat-title-b{position:absolute;bottom:0;left:0;right:0}
+.slat-title-b{position:absolute;top:0;left:0;right:0}
 .slat-kicker{font-size:16px;color:rgba(255,255,255,.7);margin:0 0 16px}
 .slat-sub{font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.75);margin:28px 0 0;max-width:52ch}
 .slat-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:17px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;transition:border-color .2s}
@@ -345,7 +326,6 @@ footer{border-top:1px solid var(--rule);padding:72px 0 48px;background:var(--gro
 }
 @media(max-width:1080px){
   .hero{padding:140px 0 88px}
-  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
   .lead{max-width:58ch}
   .dirs,.g3,.feats,.logos,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sec-head{gap:28px}
