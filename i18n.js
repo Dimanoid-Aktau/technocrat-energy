@@ -233,7 +233,16 @@ en: {
 'Кварцевый обогреватель Yanartas в интерьере':'A Yanartaş quartz heater in a room',
 'Хромоникелевый нагревательный элемент зигзагообразной укладки':'Chrome-nickel heating element in a zigzag layout',
 'Цех производства кварцевых обогревателей':'The quartz heater production hall',
-'Линия производства кварцевых обогревателей Yanartas':'The Yanartaş quartz heater production line'
+'Линия производства кварцевых обогревателей Yanartas':'The Yanartaş quartz heater production line',
+/* --- видео и блог --- */
+'Смотрите нас в деле':'Watch us in action',
+'Как мы реализуем проекты — от проектирования до запуска объекта.':'How we deliver projects — from design to commissioning.',
+'Новости и публикации':'News & publications',
+'Последние проекты, события и материалы о возобновляемой энергетике.':'Latest projects, events and materials on renewable energy.',
+'Запуск солнечной электростанции в Кайсери':'Solar power plant launch in Kayseri',
+'Новая установка опреснения воды в Алиага':'New water desalination plant in Aliağa',
+'Кварцевые обогреватели: итоги года':'Quartz heaters: year in review',
+'Читать далее':'Read more'
 },
 
 tr: {
@@ -464,7 +473,16 @@ tr: {
 'Кварцевый обогреватель Yanartas в интерьере':'İç mekânda Yanartaş kuvars ısıtıcı',
 'Хромоникелевый нагревательный элемент зигзагообразной укладки':'Zikzak yerleşimli krom-nikel ısıtıcı eleman',
 'Цех производства кварцевых обогревателей':'Kuvars ısıtıcı üretim salonu',
-'Линия производства кварцевых обогревателей Yanartas':'Yanartaş kuvars ısıtıcı üretim hattı'
+'Линия производства кварцевых обогревателей Yanartas':'Yanartaş kuvars ısıtıcı üretim hattı',
+/* --- video ve blog --- */
+'Смотрите нас в деле':'Bizi iş başında izleyin',
+'Как мы реализуем проекты — от проектирования до запуска объекта.':'Projeleri nasıl hayata geçiriyoruz — tasarımdan devreye almaya kadar.',
+'Новости и публикации':'Haberler ve yayınlar',
+'Последние проекты, события и материалы о возобновляемой энергетике.':'Yenilenebilir enerji alanındaki son projeler, etkinlikler ve materyaller.',
+'Запуск солнечной электростанции в Кайсери':'Kayseri\'de güneş enerji santrali devreye alındı',
+'Новая установка опреснения воды в Алиага':'Aliağa\'da yeni su arıtma tesisi',
+'Кварцевые обогреватели: итоги года':'Kuvars ısıtıcılar: yılın özeti',
+'Читать далее':'Devamını oku'
 }
 };
 

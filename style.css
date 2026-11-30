@@ -253,6 +253,18 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 .step{padding:28px;display:flex;gap:16px;align-items:baseline;font-size:17px;color:var(--ink-2);line-height:1.5}
 .step i{font-style:normal;flex:none;font-variant-numeric:tabular-nums;font-weight:600;font-size:16px;color:var(--ink-3)}
 
+/* ---------- видео ---------- */
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px}
+.video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+
+/* ---------- блог ---------- */
+.blog-card{background:var(--surface-2);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.blog-thumb{height:200px;background:var(--rule)}
+.blog-body{padding:24px 28px 28px;display:flex;flex-direction:column;flex:1;gap:12px}
+.blog-date{font-size:13px;color:var(--ink-3);letter-spacing:.04em}
+.blog-card h3{font-size:18px;line-height:1.4;margin:0}
+.blog-more{margin-top:auto;color:var(--accent);font-size:14px;font-weight:600;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:1px}
+
 /* ---------- партнёры ---------- */
 .logo{padding:44px 36px;font-size:19px;font-weight:600;display:flex;flex-direction:column;align-items:center;text-align:center}
 /* fixed box keeps the names on one line whatever each logo's proportions are */
