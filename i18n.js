@@ -555,7 +555,7 @@ function buildSwitch() {
   if (!host) return;
   var box = document.createElement('div');
   box.className = 'lang-switch';
-  ['ru', 'en', 'tr'].forEach(function (l) {
+  ['en', 'tr'].forEach(function (l) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'lang-btn';
@@ -572,5 +572,5 @@ buildSwitch();
 
 var saved = null;
 try { saved = localStorage.getItem(STORE); } catch (e) {}
-apply(saved && DICT[saved] ? saved : 'ru');
+apply(saved && DICT[saved] ? saved : 'tr');
 })();
