@@ -254,9 +254,9 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 .step i{font-style:normal;flex:none;font-variant-numeric:tabular-nums;font-weight:600;font-size:16px;color:var(--ink-3)}
 
 /* ---------- партнёры ---------- */
-.logo{padding:44px 36px;font-size:19px;font-weight:600;display:flex;flex-direction:column;align-items:flex-start}
+.logo{padding:44px 36px;font-size:19px;font-weight:600;display:flex;flex-direction:column;align-items:center;text-align:center}
 /* fixed box keeps the names on one line whatever each logo's proportions are */
-.logo-mark{width:100%;max-width:210px;height:64px;object-fit:contain;object-position:left center;margin-bottom:30px;opacity:.9;transition:opacity .2s}
+.logo-mark{width:100%;max-width:210px;height:64px;object-fit:contain;object-position:center;margin:0 auto 30px;opacity:.9;transition:opacity .2s}
 .logo:hover .logo-mark{opacity:1}
 .logo small{display:block;font-size:16px;font-weight:400;color:var(--ink-3);margin-top:10px;line-height:1.5}
 
