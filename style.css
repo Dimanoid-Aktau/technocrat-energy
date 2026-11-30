@@ -94,7 +94,7 @@ header .logo-img{height:clamp(32px,2.8vw,54px)}
 
 .nav ul{
   display:flex;gap:clamp(12px,1.3vw,20px);list-style:none;margin:0;padding:0;
-  font-size:clamp(14px,calc(1.25vw - 3px),21px);white-space:nowrap;justify-self:center;
+  font-size:clamp(12px,0.9vw,15px);white-space:nowrap;justify-self:center;
 }
 .contacts{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);justify-self:end}
 /* .lang-switch has no .call class, so it survives the 1400px rule that hides the contacts */
@@ -105,7 +105,7 @@ header .logo-img{height:clamp(32px,2.8vw,54px)}
 .nav ul a{color:var(--ink-2);transition:color .15s}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
 
-.call{font-size:clamp(14px,calc(1.25vw - 3px),21px);color:var(--ink-2);white-space:nowrap;transition:color .15s}
+.call{font-size:clamp(12px,0.9vw,15px);color:var(--ink-2);white-space:nowrap;transition:color .15s}
 .call:hover{color:var(--ink)}
 .call svg{display:none}
 .call-email{display:flex;align-items:center;gap:6px}
