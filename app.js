@@ -78,14 +78,14 @@ const hv = document.querySelector('video.hero-bg');
 if (hv) {
   hv.addEventListener('timeupdate', () => {
     const left = hv.duration - hv.currentTime;
-    if (left < 1.2) hv.style.opacity = left / 1.2;
-    else if (hv.currentTime < .8) hv.style.opacity = hv.currentTime / .8;
+    if (left < 2.5) hv.style.opacity = left / 2.5;
+    else if (hv.currentTime < 1.5) hv.style.opacity = hv.currentTime / 1.5;
     else hv.style.opacity = 1;
   });
 }
 
 /* ---------- spotlight на карточках ---------- */
-document.querySelectorAll('.dir,.card,.feat,.step,.office').forEach(el => {
+document.querySelectorAll('.dir,.card,.feat,.step,.office,.logo,form').forEach(el => {
   const g = document.createElement('div');
   g.className = 'glow';
   el.prepend(g);
