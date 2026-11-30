@@ -136,9 +136,6 @@ if (form) {
   w.id = 'chat-widget';
   w.innerHTML =
     '<div id="chat-links" class="chat-links">' +
-      '<a class="chat-link chat-link-up" href="#" aria-label="Наверх">' +
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>' +
-      '</a>' +
       '<a class="chat-link chat-link-ig" href="https://www.instagram.com/yanartas480?bqrl=bHA5ampoYWFyMzlp" target="_blank" rel="noopener" aria-label="Instagram">' +
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>' +
       '</a>' +
@@ -151,7 +148,10 @@ if (form) {
     '</div>' +
     '<button id="chat-toggle" aria-label="Открыть контакты" aria-expanded="false">' +
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-    '</button>';
+    '</button>' +
+    '<a id="scroll-top" class="chat-link chat-link-up" href="#" aria-label="Наверх">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>' +
+    '</a>';
   document.body.appendChild(w);
 
   var toggle = document.getElementById('chat-toggle');
@@ -163,7 +163,7 @@ if (form) {
     toggle.setAttribute('aria-expanded', String(open));
   });
 
-  w.querySelector('.chat-link-up').addEventListener('click', function (e) {
+  document.getElementById('scroll-top').addEventListener('click', function (e) {
     e.preventDefault();
     scrollTo({ top: 0, behavior: 'smooth' });
   });
