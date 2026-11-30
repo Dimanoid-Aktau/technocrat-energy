@@ -73,10 +73,21 @@ document.querySelectorAll('[data-chart]').forEach(box => {
   }, {rootMargin: '0px 0px -10%'}).observe(box);
 });
 
-/* ---------- spotlight на карточках контактов ---------- */
-document.querySelectorAll('.office').forEach(el => {
+/* ---------- плавная петля видео ---------- */
+const hv = document.querySelector('video.hero-bg');
+if (hv) {
+  hv.addEventListener('timeupdate', () => {
+    const left = hv.duration - hv.currentTime;
+    if (left < 1.2) hv.style.opacity = left / 1.2;
+    else if (hv.currentTime < .8) hv.style.opacity = hv.currentTime / .8;
+    else hv.style.opacity = 1;
+  });
+}
+
+/* ---------- spotlight на карточках ---------- */
+document.querySelectorAll('.dir,.card,.feat,.step,.office').forEach(el => {
   const g = document.createElement('div');
-  g.className = 'office-glow';
+  g.className = 'glow';
   el.prepend(g);
   el.addEventListener('pointermove', e => {
     const r = el.getBoundingClientRect();
