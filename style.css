@@ -81,16 +81,18 @@ header.solid{background:rgba(14,19,24,.96);border-bottom-color:var(--rule)}
   transform:scaleX(0);transform-origin:0 50%;will-change:transform;
 }
 
-.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);height:84px}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);height:84px;position:relative}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px}
 .brand .mark{width:23px;height:23px;flex:none}
 .brand em{font-style:normal;color:var(--ink-2)}
 .logo-img{height:64px;width:auto;display:block}
 
 .nav ul{
-  display:flex;gap:clamp(16px,1.9vw,30px);list-style:none;margin:0 0 0 auto;padding:0;
+  position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;gap:clamp(16px,1.9vw,30px);list-style:none;margin:0;padding:0;
   font-size:16px;white-space:nowrap;
 }
+.nav>a.call:not(.call-email){margin-left:auto}
 .nav ul a{color:var(--ink-2);transition:color .15s}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
 
@@ -276,7 +278,7 @@ form .btn{width:100%;margin-top:6px}
 
 /* ---------- floating widget ---------- */
 #chat-widget{position:fixed;bottom:88px;right:28px;z-index:100;display:flex;flex-direction:column;align-items:center;gap:10px}
-#scroll-top{position:fixed;bottom:28px;right:28px;z-index:100}
+#scroll-top{position:fixed;bottom:28px;right:28px;z-index:100;width:52px;height:52px}
 #chat-toggle{
   width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;flex:none;
   background:var(--accent);color:var(--accent-ink);
