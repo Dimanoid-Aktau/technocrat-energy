@@ -97,6 +97,11 @@ header .logo-img{height:clamp(32px,2.8vw,54px)}
   font-size:clamp(14px,calc(1.25vw - 3px),21px);white-space:nowrap;justify-self:center;
 }
 .contacts{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);justify-self:end}
+/* .lang-switch has no .call class, so it survives the 1400px rule that hides the contacts */
+.lang-switch{display:flex;gap:1px;flex:none}
+.lang-btn{background:none;border:0;cursor:pointer;color:var(--ink-3);font:inherit;font-size:12px;font-weight:600;letter-spacing:.03em;padding:5px 6px;border-radius:4px;transition:color .15s,background .15s}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn.on{color:var(--accent-ink);background:var(--accent)}
 .nav ul a{color:var(--ink-2);transition:color .15s}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
 
@@ -157,7 +162,10 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 .g2,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .feats{grid-template-columns:repeat(3,minmax(0,1fr))}
 .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
-.logos{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+/* flex, not grid: a grid's final row always starts at the left, so the
+   two remaining partners would sit off-centre under the row of three */
+.logos{display:flex;flex-wrap:wrap;justify-content:center}
+.logos .logo{flex:0 1 330px}
 
 .dir,.card,.feat,.step,.logo,.office,form{
   background:var(--ground-2);border:1px solid var(--rule);
@@ -316,13 +324,14 @@ form .btn{width:100%;margin-top:6px}
 
 /* ---------- подвал ---------- */
 footer{border-top:1px solid var(--rule);padding:72px 0 48px;background:var(--ground-2)}
-.foot{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start}
-.foot p{margin:18px 0 0;color:var(--ink-2);font-size:17px;max-width:44ch;line-height:1.68}
-.foot nav{display:flex;flex-wrap:wrap;gap:16px 32px;font-size:17px;color:var(--ink-2)}
+.foot{display:flex;flex-direction:column;align-items:center;gap:34px;text-align:center}
+footer .brand{justify-content:center}
+.foot p{margin:18px auto 0;color:var(--ink-2);font-size:17px;max-width:52ch;line-height:1.68}
+.foot nav{display:flex;flex-wrap:wrap;gap:16px 32px;font-size:17px;color:var(--ink-2);justify-content:center}
 .foot nav a:hover{color:var(--ink)}
 .copy{
   margin-top:48px;padding-top:26px;border-top:1px solid var(--rule);
-  color:var(--ink-3);font-size:16px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
+  color:var(--ink-3);font-size:16px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;text-align:center;
 }
 
 /* ---------- slat-shutter hero ---------- */
@@ -362,10 +371,13 @@ footer{border-top:1px solid var(--rule);padding:72px 0 48px;background:var(--gro
 .back svg{width:18px;height:18px;transform:rotate(180deg)}
 
 /* ---------- адаптив ---------- */
-/* Понятные пункты меню длиннее прежних сокращений — телефону в шапке
-   места уже не остаётся. Он есть в контактах и в подвале. */
-@media(max-width:1400px){
-  .call{display:none}
+/* Меню, контакты и переключатель языков не помещаются втроём: сначала
+   уступает телефон (он есть в контактах и в подвале), затем почта. */
+@media(max-width:1750px){
+  .contacts .call:not(.call-email){display:none}
+}
+@media(max-width:1250px){
+  .contacts .call{display:none}
 }
 @media(max-width:1080px){
   .hero{padding:140px 0 88px}
