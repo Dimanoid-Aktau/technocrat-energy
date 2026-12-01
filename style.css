@@ -158,7 +158,9 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 
 /* ---------- общий вид плиток ---------- */
 .grid,.dirs,.feats,.logos,.steps{display:grid;gap:var(--gap)}
-.dirs,.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* четыре направления: столько колонок, сколько влезает, но не уже 265px */
+.dirs{grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
 .g2,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .feats{grid-template-columns:repeat(3,minmax(0,1fr))}
 .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -427,3 +429,6 @@ footer .brand{justify-content:center}
   *{animation:none!important;transition:none!important;scroll-behavior:auto}
   .chart .bar-fill{width:var(--w)}
 }
+
+/* карточки направлений разной длины: ссылка прижата к низу */
+.dir .more{margin-top:auto}
