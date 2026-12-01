@@ -139,7 +139,7 @@ header .logo-img{height:clamp(32px,2.8vw,54px)}
 .burger svg{width:26px;height:26px}
 
 /* ---------- первый экран ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:140px 0 104px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-start;overflow:hidden;padding:140px 0 104px}
 video.hero-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;background:#0b1015;transition:opacity 2.5s}
 .hero::after{
   content:"";position:absolute;inset:0;z-index:0;
@@ -147,6 +147,10 @@ video.hero-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-
 }
 .hero .wrap{
   position:relative;z-index:1;width:100%;max-width:680px;margin-left:0;margin-right:auto;
+  /* текст стоит в нижней части экрана, как в блоках со шторками.
+     margin-top:auto, а не align-items:flex-end: на низком экране
+     авто-отступ схлопнется, и верх текста не уедет за край */
+  margin-top:auto;
 }
 .hero h1 span{display:block}
 .lead{
