@@ -29,10 +29,28 @@
   --mark-water:#13a1c8;
   --mark-heat:#ef5b2d;
 
-  /* мягкое синее свечение: общий фон всех блоков, без картинок */
+  /* Мягкое синее свечение: общий фон всех блоков, без картинок.
+     Края гаснут в прозрачность ТОГО ЖЕ цвета (не в transparent, иначе
+     середина ухода уводится в серый и видно кольцо), затухание —
+     несколькими стопами, а сверху тонкий шум: он разбивает ступени,
+     которые на тёмном фоне иначе читаются кругами. */
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
   --glow:
-    radial-gradient(72% 95% at 8% 74%, rgba(20,100,170,.26), transparent 68%),
-    radial-gradient(58% 80% at 93% 6%, rgba(22,112,178,.22), transparent 70%);
+    var(--noise),
+    radial-gradient(78% 105% at 4% 80%,
+      rgba(20,100,170,.25) 0%,
+      rgba(20,100,170,.20) 22%,
+      rgba(20,100,170,.13) 42%,
+      rgba(20,100,170,.07) 60%,
+      rgba(20,100,170,.03) 76%,
+      rgba(20,100,170,0) 92%),
+    radial-gradient(66% 92% at 96% 2%,
+      rgba(22,112,178,.21) 0%,
+      rgba(22,112,178,.16) 24%,
+      rgba(22,112,178,.10) 45%,
+      rgba(22,112,178,.05) 63%,
+      rgba(22,112,178,.02) 78%,
+      rgba(22,112,178,0) 94%);
 
   --maxw:1280px;
   --gutter:clamp(22px,5vw,64px);
