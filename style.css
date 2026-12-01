@@ -187,6 +187,9 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 .dirs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g2,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .feats{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* нечётное число карточек: последний ряд по центру, а не прижат влево */
+.feats-centered{display:flex;flex-wrap:wrap;justify-content:center}
+.feats-centered .feat{flex:0 1 330px}
 .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
 /* flex, not grid: a grid's final row always starts at the left, so the
    two remaining partners would sit off-centre under the row of three */
@@ -218,8 +221,8 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 /* ---------- таблички объектов ---------- */
 .card{padding:0 0 32px;display:flex;flex-direction:column}
 .card .shot{width:100%;height:210px;object-fit:cover;margin-bottom:30px}
-/* карточки моделей: снимок показываем целиком, без обрезки по высоте */
-.card.shot-full .shot{height:auto}
+/* карточки моделей: снимок целиком, одинаковой высоты в обеих карточках */
+.card.shot-full .shot{height:auto;aspect-ratio:8/5}
 .card .big{
   font-variant-numeric:tabular-nums;font-weight:700;
   font-size:44px;line-height:1.05;letter-spacing:-.025em;padding:0 30px;
