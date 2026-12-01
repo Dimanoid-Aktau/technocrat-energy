@@ -388,7 +388,9 @@ footer .brand{justify-content:center}
   color:#fff;margin:0;transition:opacity .4s,transform .5s cubic-bezier(.42,0,0,1);
 }
 .slat-title-a span,.slat-title-b span{display:block}
-.slat-title-b{position:absolute;top:0;left:0;right:0}
+/* второй заголовок скрыт до того, как скрипт его покажет: иначе первые
+   полсекунды после загрузки оба заголовка лежат друг на друге */
+.slat-title-b{position:absolute;top:0;left:0;right:0;opacity:0;transform:translateY(30px)}
 .slat-kicker{font-size:16px;color:rgba(255,255,255,.7);margin:0 0 16px}
 .slat-sub{font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.75);margin:28px 0 0;max-width:52ch}
 .slat-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:17px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;transition:border-color .2s}
