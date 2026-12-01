@@ -477,7 +477,7 @@ footer .brand{justify-content:center}
   .hero h1{font-size:clamp(42px,13vw,58px)}
   .lead-d{display:none}
   .lead-m{display:block}
-  .hero .lead{max-width:22ch;margin:auto auto 16px;font-size:17px;line-height:1.5}
+  .hero .lead{max-width:22ch;margin:auto auto 30px;font-size:19px;line-height:1.5;color:#fff}
   .hero .cta-row{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:16px}
   .hero .cta-row .btn{flex:none;width:auto;padding:16px 30px;font-size:16px}
 
