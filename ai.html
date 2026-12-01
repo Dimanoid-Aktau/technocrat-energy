@@ -10,11 +10,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=25">
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>
+  .rv{opacity:1!important;transform:none!important}
+  .slat-hero{height:100svh}
+  .slat-title-a{display:none}
+  .slat-title-b{opacity:1!important;transform:none!important}
+</style></noscript>
 </head>
 <body>
 
-<header id="hdr" class="solid">
+<header id="hdr">
   <div class="wrap nav">
     <a href="index.html" class="brand">
       <img src="img/logo.svg" alt="Technocrat Energy" class="logo-img">
@@ -44,21 +49,31 @@
   <div id="progress" aria-hidden="true"></div>
 </header>
 
+<!-- ============ SLAT HERO ============ -->
+<div class="slat-hero" data-cover="img/ai-cover.webp" data-reveal="img/ai-hero.webp">
+  <div class="slat-inner">
+    <img class="slat-reveal-img" src="img/ai-hero.webp" alt="AI-агент отвечает клиентам в мессенджерах" width="1920" height="1080">
+    <div class="slat-shade"></div>
+    <div class="slat-grad"></div>
+    <div class="slat-copy">
+      <div class="wrap">
+        <p class="slat-kicker">Technocrat Energy</p>
+        <div class="slat-titles">
+          <h1 class="slat-title-a"><span>AI-агент</span><span>в реальном бизнесе</span></h1>
+          <h1 class="slat-title-b"><span>Практический AI</span><span>и автоматизация бизнеса</span></h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ INTRO ============ -->
 <section class="detail-intro">
   <div class="wrap">
     <a class="back" href="index.html#directions">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       Все направления
     </a>
-    <h1>Практический AI и автоматизация бизнеса</h1>
-  </div>
-  <div class="wrap" style="max-width:var(--maxw);margin-top:clamp(40px,5vw,72px)">
-    <img class="cover rv" style="margin-bottom:0" src="img/ai-hero.webp" alt="AI-агент отвечает клиентам в мессенджерах" decoding="async">
-  </div>
-</section>
-
-<section class="detail-intro" style="padding-top:clamp(52px,5vw,80px)">
-  <div class="wrap">
     <p>У нас работает многоязычный AI-агент — в реальном бизнесе, а не в демонстрации.
        Он говорит с клиентом на его языке, квалифицирует запрос, готовит предварительный
        технический расчёт, сопровождает продажу и передаёт разговор сотруднику, когда нужен
@@ -231,5 +246,6 @@
 </footer>
 
 <script src="app.js?v=4"></script>
+<script src="slat-shutter.js"></script>
 </body>
 </html>
