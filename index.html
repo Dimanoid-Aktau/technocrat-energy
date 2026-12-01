@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 <noscript><style>
   .rv{opacity:1!important;transform:none!important}
   .slat-hero{height:100svh}
@@ -51,9 +51,8 @@
 
 <!-- ============ HERO ============ -->
 <div class="hero" id="top">
-  <video class="hero-bg" autoplay muted loop playsinline aria-hidden="true" poster="img/hero-poster.jpg">
-    <source src="20261129_104353_UTC_0.mp4" type="video/mp4">
-  </video>
+  <video class="hero-bg" autoplay muted loop playsinline aria-hidden="true" poster="img/hero-poster.jpg"></video>
+  <script>(function(v){var m=innerWidth<=860;v.poster=m?'img/hero-poster-m.webp':'img/hero-poster.jpg';v.src=m?'hero-mobile.mp4':'20261129_104353_UTC_0.mp4'})(document.currentScript.previousElementSibling)</script>
   <div class="wrap">
     <div>
       <h1>
@@ -61,10 +60,14 @@
         <span>Технологии</span>
         <span>Интеллект</span>
       </h1>
-      <p class="lead">
+      <p class="lead lead-d">
         Реальный бизнес. Реальный опыт. Практические инновации.
         Внедряем работающий AI в ежедневные операции компаний, поставляем системы
         отопления Yanartaş и промышленные компоненты из-за рубежа.
+      </p>
+      <p class="lead lead-m">
+        Рабочий AI для бизнеса, системы отопления Yanartaş
+        и промышленные компоненты из-за рубежа.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="ai.html#pilot">Обсудить пилотный проект</a>
@@ -151,7 +154,7 @@
 </section>
 
 <!-- ============ SLAT: ПРАКТИЧЕСКИЙ AI ============ -->
-<div class="slat-hero" id="ai" style="height:200svh" data-cover="img/ai-cover.webp" data-reveal="img/ai-hero.webp">
+<div class="slat-hero" id="ai" style="height:200svh" data-cover="img/ai-cover.webp" data-reveal="img/ai-hero.webp" data-cover-m="img/ai-m-1.webp" data-reveal-m="img/ai-m-2.webp">
   <div class="slat-inner">
     <img class="slat-reveal-img" src="img/ai-hero.webp" alt="AI-агент отвечает клиентам в мессенджерах" width="1920" height="1080" loading="lazy">
     <div class="slat-shade"></div>
@@ -179,7 +182,7 @@
 </section>
 
 <!-- ============ SLAT: ОТОПЛЕНИЕ ============ -->
-<div class="slat-hero" id="heat" style="height:200svh" data-cover="img/heat-hero-1.jpg" data-reveal="img/heat-hero-2.jpg">
+<div class="slat-hero" id="heat" style="height:200svh" data-cover="img/heat-hero-1.jpg" data-reveal="img/heat-hero-2.jpg" data-cover-m="img/heat-m-1.webp" data-reveal-m="img/heat-m-2.webp">
   <div class="slat-inner">
     <img class="slat-reveal-img" src="img/heat-hero-2.jpg" alt="Отопительная панель Yanartaş в интерьере" width="1920" height="1080" loading="lazy">
     <div class="slat-shade"></div>
@@ -387,6 +390,6 @@
 </footer>
 
 <script src="app.js?v=4"></script>
-<script src="slat-shutter.js"></script>
+<script src="slat-shutter.js?v=2"></script>
 </body>
 </html>

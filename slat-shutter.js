@@ -5,9 +5,11 @@
   function remap(v, a, b, c, d) { return c + (d - c) * clamp((v - a) / (b - a), 0, 1); }
 
   function init(hero) {
-    var src   = hero.dataset.cover;
+    var mob   = innerWidth <= 860;
+    var src   = (mob && hero.dataset.coverM) || hero.dataset.cover;
     var inner = hero.querySelector('.slat-inner');
     var img   = inner.querySelector('.slat-reveal-img');
+    if (mob && hero.dataset.revealM) img.src = hero.dataset.revealM;
     var shade = inner.querySelector('.slat-shade');
     var tA    = inner.querySelector('.slat-title-a');
     var tB    = inner.querySelector('.slat-title-b');
