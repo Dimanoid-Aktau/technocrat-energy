@@ -218,6 +218,8 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 /* ---------- таблички объектов ---------- */
 .card{padding:0 0 32px;display:flex;flex-direction:column}
 .card .shot{width:100%;height:210px;object-fit:cover;margin-bottom:30px}
+/* карточки моделей: снимок показываем целиком, без обрезки по высоте */
+.card.shot-full .shot{height:auto}
 .card .big{
   font-variant-numeric:tabular-nums;font-weight:700;
   font-size:44px;line-height:1.05;letter-spacing:-.025em;padding:0 30px;
