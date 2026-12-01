@@ -3,9 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Язык по стране посетителя: выбор человека важнее, чем догадка. */
+(function(){try{
+  var s=localStorage.getItem('lang');
+  if(!s){
+    var n=(navigator.language||'').toLowerCase(), z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    if(n.indexOf('tr')===0||z==='Europe/Istanbul') s='tr';
+    else if(n.indexOf('ru')===0||/Moscow|Kiev|Kyiv|Minsk|Almaty|Tashkent|Baku|Yerevan|Tbilisi|Bishkek/.test(z)) s='ru';
+    else if(n.indexOf('en')===0||z.indexOf('America/')===0) s='en';
+    else s='ru';
+  }
+  if(s==='en'||s==='tr') location.replace('/'+s+location.pathname+location.search+location.hash);
+}catch(e){}})();</script>
 <title>Technocrat Energy — Энергия. Технологии. Интеллект.</title>
 <meta name="description" content="Практический AI и автоматизация бизнеса, системы отопления Yanartaş, международные промышленные поставки. Реальный бизнес, реальный опыт, практические инновации.">
 <link rel="canonical" href="https://technocratenergy.com/">
+<link rel="alternate" hreflang="ru" href="https://technocratenergy.com/">
+<link rel="alternate" hreflang="en" href="https://technocratenergy.com/en/">
+<link rel="alternate" hreflang="tr" href="https://technocratenergy.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://technocratenergy.com/">
 <meta name="theme-color" content="#0e1318">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml">
@@ -52,6 +68,11 @@
       <li><a href="water.html">Водоочистка и опреснение</a></li>
       <li><a href="#cooperation">Сотрудничество</a></li>
       <li><a href="#contacts">Контакты</a></li>
+      <li class="lang">
+        <a href="/" data-lang="ru" class="on">RU</a>
+        <a href="/en/" data-lang="en">EN</a>
+        <a href="/tr/" data-lang="tr">TR</a>
+      </li>
     </ul>
     <div class="contacts">
       <a class="call" href="tel:+905523694714">

@@ -3,9 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Язык по стране посетителя: выбор человека важнее, чем догадка. */
+(function(){try{
+  var s=localStorage.getItem('lang');
+  if(!s){
+    var n=(navigator.language||'').toLowerCase(), z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    if(n.indexOf('tr')===0||z==='Europe/Istanbul') s='tr';
+    else if(n.indexOf('ru')===0||/Moscow|Kiev|Kyiv|Minsk|Almaty|Tashkent|Baku|Yerevan|Tbilisi|Bishkek/.test(z)) s='ru';
+    else if(n.indexOf('en')===0||z.indexOf('America/')===0) s='en';
+    else s='ru';
+  }
+  if(s==='en'||s==='tr') location.replace('/'+s+location.pathname+location.search+location.hash);
+}catch(e){}})();</script>
 <title>Солнечные модули и комплектующие — Technocrat Energy</title>
 <meta name="description" content="Поставка солнечных панелей и комплектующих по запросу: фотоэлектрические модули, инверторы, несущие конструкции, кабель и коннекторы. Только поставка компонентов.">
 <link rel="canonical" href="https://technocratenergy.com/solar.html">
+<link rel="alternate" hreflang="ru" href="https://technocratenergy.com/solar.html">
+<link rel="alternate" hreflang="en" href="https://technocratenergy.com/en/solar.html">
+<link rel="alternate" hreflang="tr" href="https://technocratenergy.com/tr/solar.html">
+<link rel="alternate" hreflang="x-default" href="https://technocratenergy.com/solar.html">
 <meta name="theme-color" content="#0e1318">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml">
@@ -45,6 +61,11 @@
       <li><a href="water.html">Водоочистка и опреснение</a></li>
       <li><a href="index.html#cooperation">Сотрудничество</a></li>
       <li><a href="index.html#contacts">Контакты</a></li>
+      <li class="lang">
+        <a href="/solar.html" data-lang="ru" class="on">RU</a>
+        <a href="/en/solar.html" data-lang="en">EN</a>
+        <a href="/tr/solar.html" data-lang="tr">TR</a>
+      </li>
     </ul>
     <div class="contacts">
       <a class="call" href="tel:+905523694714">

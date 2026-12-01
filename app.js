@@ -97,6 +97,13 @@ document.querySelectorAll('.dir,.card,.feat,.step,.office,.logo,form').forEach(e
   });
 });
 
+/* ---------- выбор языка ---------- */
+document.querySelectorAll('.lang a').forEach(function (a) {
+  a.addEventListener('click', function () {
+    try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {}
+  });
+});
+
 /* ---------- форма заявок ---------- */
 const form = document.querySelector('form[data-ajax]');
 if (form) {

@@ -20,6 +20,8 @@
   .nf .code{font-size:clamp(64px,12vw,120px);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--accent)}
   .nf h1{margin:18px 0 0;font-size:clamp(26px,3vw,38px)}
   .nf p{color:var(--ink-2);margin:20px 0 36px}
+  .nf .nf-alt{color:var(--ink-3);font-size:15px;margin:-22px 0 0}
+  .nf .nf-alt + .cta-row{margin-top:36px}
   .nf .cta-row{justify-content:center}
 </style>
 </head>
@@ -31,7 +33,9 @@
     <h1>Такой страницы нет</h1>
     <p>Возможно, ссылка устарела или в адресе опечатка. Вернитесь на главную или
        напишите нам — подскажем, где искать.</p>
-    <div class="cta-row">
+    <p class="nf-alt" lang="en">The link may be out of date, or there may be a typo in the address.</p>
+    <p class="nf-alt" lang="tr">Bağlantı eskimiş ya da adreste bir yazım hatası olabilir.</p>
+    <div class="cta-row" style="margin-top:36px">
       <a class="btn btn-primary" href="/">На главную</a>
       <a class="btn btn-ghost" href="mailto:Info@technocratenergy.com">Написать нам</a>
     </div>

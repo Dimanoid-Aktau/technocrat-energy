@@ -136,6 +136,14 @@ header .logo-img{height:clamp(32px,2.8vw,54px)}
 .call-email svg{display:block}
 
 .burger{display:none;margin-left:0;background:none;border:0;color:var(--ink);padding:8px;cursor:pointer}
+
+/* ---------- переключатель языков ---------- */
+.nav .lang{display:flex;align-items:center;gap:8px;margin-left:6px}
+.nav .lang a{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);padding:4px 2px}
+.nav .lang a:hover{color:var(--ink)}
+.nav .lang a.on{color:var(--accent)}
+.nav .lang a + a{border-left:1px solid var(--rule);padding-left:10px}
+
 .burger svg{width:26px;height:26px}
 
 /* ---------- первый экран ---------- */
@@ -449,6 +457,8 @@ footer .brand{justify-content:center}
     background:var(--ground);border-bottom:1px solid var(--rule);
     padding:26px var(--gutter);font-size:18px;
   }
+  .nav ul.open .lang{gap:14px;margin:4px 0 0}
+  .nav ul.open .lang a{font-size:16px}
   .burger{display:block}
   .dirs,.g3,.g2,.contact-grid,.feats,.logos,.steps,.sec-head{grid-template-columns:minmax(0,1fr)}
   .steps .step{flex-basis:100%}
