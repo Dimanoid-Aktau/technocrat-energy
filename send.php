@@ -43,7 +43,7 @@ if (!isset($_SERVER['REQUEST_METHOD']) || $_SERVER['REQUEST_METHOD'] !== 'POST')
 }
 
 // honeypot: поле скрыто от людей, заполняют его только боты. Делаем вид, что всё хорошо.
-if (clean(isset($_POST['website']) ? $_POST['website'] : '') !== '') {
+if (clean(isset($_POST['botcheck']) ? $_POST['botcheck'] : '') !== '') {
     finish(true, 'Спасибо!', $ajax);
 }
 

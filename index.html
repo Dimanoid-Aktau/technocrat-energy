@@ -347,7 +347,7 @@
         </div>
       </div>
 
-      <form class="rv" action="send.php" method="post" data-ajax
+      <form class="rv" action="https://api.web3forms.com/submit" method="post" data-ajax
             data-sending="Отправляем…"
             data-ok="Заявка отправлена. Мы свяжемся с вами."
             data-err="Заявка открыта письмом в вашей почте — отправьте его. Или напишите на Info@technocratenergy.com">
@@ -372,7 +372,10 @@
           <label for="f-msg">ЗАДАЧА</label>
           <textarea id="f-msg" name="task" maxlength="4000" placeholder="Что нужно автоматизировать, площадь для отопления или спецификация…"></textarea>
         </div>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="access_key" value="db31eb6c-86a1-42a8-9970-3627ff6ce837">
+        <input type="hidden" name="subject" value="Заявка с сайта technocratenergy.com">
+        <input type="hidden" name="from_name" value="technocratenergy.com">
         <input type="hidden" name="lang" value="ru">
         <button class="btn btn-primary" type="submit">Отправить заявку</button>
         <p class="form-status" role="status" aria-live="polite"></p>
@@ -408,7 +411,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script src="slat-shutter.js?v=2"></script>
 </body>
 </html>

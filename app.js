@@ -112,18 +112,17 @@ if (form) {
     try {
       const res = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
-        headers: {'Accept': 'application/json'}
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+      if (!res.ok || !(data.success || data.ok)) throw new Error(data.message || 'failed');
       form.reset();
       status.textContent = form.dataset.ok;
       status.classList.add('ok');
     } catch (err) {
-      // shortcut: на GitHub Pages нет PHP, send.php не выполняется — собираем
-      // письмо в почтовом клиенте, чтобы заявка не потерялась. Убрать, когда
-      // появится рабочий бэкенд формы.
+      // Запасной путь: если Web3Forms недоступен или исчерпан лимит, заявка
+      // не теряется — собираем письмо в почтовом клиенте посетителя.
       const BR = String.fromCharCode(10);
       const lines = [...new FormData(form)]
         .filter(([k, v]) => k !== 'website' && v)
