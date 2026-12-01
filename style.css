@@ -190,7 +190,10 @@ section{padding:clamp(120px,13vw,220px) 0;position:relative;border-top:1px solid
 /* нечётное число карточек: последний ряд по центру, а не прижат влево */
 .feats-centered{display:flex;flex-wrap:wrap;justify-content:center}
 .feats-centered .feat{flex:0 1 330px}
-.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* flex, а не grid: этапов семь, и неполный нижний ряд должен стоять
+   по центру, а в сетке он всегда прижимается влево */
+.steps{display:flex;flex-wrap:wrap;justify-content:center}
+.steps .step{flex:0 1 calc(25% - var(--gap) * 0.75)}
 /* flex, not grid: a grid's final row always starts at the left, so the
    two remaining partners would sit off-centre under the row of three */
 .logos{display:flex;flex-wrap:wrap;justify-content:center}
@@ -428,6 +431,7 @@ footer .brand{justify-content:center}
   .hero{padding:140px 0 88px}
   .lead{max-width:58ch}
   .dirs,.g3,.feats,.logos,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps .step{flex-basis:calc(50% - var(--gap) * 0.5)}
   .sec-head{gap:28px}
 }
 @media(max-width:860px){
@@ -442,6 +446,7 @@ footer .brand{justify-content:center}
   }
   .burger{display:block}
   .dirs,.g3,.g2,.contact-grid,.feats,.logos,.steps,.sec-head{grid-template-columns:minmax(0,1fr)}
+  .steps .step{flex-basis:100%}
   .sec-head h2{max-width:none}
   .card.feature{grid-column:auto}
   .card.feature .shot{height:220px}
