@@ -458,7 +458,7 @@ footer .brand{justify-content:center}
   .cta-row .btn{flex:1 1 100%}
 
   /* первый экран на телефоне: заголовок вверху, текст и кнопки — внизу, по центру */
-  .hero{align-items:stretch;padding:92px 0 52px}
+  .hero{align-items:stretch;padding:152px 0 52px}
   .hero::after{background:linear-gradient(180deg,rgba(11,15,20,.5) 0%,rgba(11,15,20,.18) 38%,rgba(11,15,20,.55) 100%)}
   .hero .wrap{max-width:none;margin-top:0}
   .hero .wrap>div{display:flex;flex-direction:column;height:100%;text-align:center}
