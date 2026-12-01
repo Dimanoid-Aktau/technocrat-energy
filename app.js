@@ -121,8 +121,18 @@ if (form) {
       status.textContent = form.dataset.ok;
       status.classList.add('ok');
     } catch (err) {
+      // shortcut: на GitHub Pages нет PHP, send.php не выполняется — собираем
+      // письмо в почтовом клиенте, чтобы заявка не потерялась. Убрать, когда
+      // появится рабочий бэкенд формы.
+      const BR = String.fromCharCode(10);
+      const lines = [...new FormData(form)]
+        .filter(([k, v]) => k !== 'website' && v)
+        .map(([k, v]) => k + ': ' + v).join(BR);
       status.textContent = form.dataset.err;
       status.classList.add('err');
+      location.href = 'mailto:Info@technocratenergy.com?subject=' +
+        encodeURIComponent('Заявка с сайта technocratenergy.com') +
+        '&body=' + encodeURIComponent(lines);
     } finally {
       btn.disabled = false;
       btn.textContent = label;
