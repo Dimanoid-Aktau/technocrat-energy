@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* Язык по стране посетителя: выбор человека важнее, чем догадка. */
 (function(){try{
+  /* Роботов не перенаправляем: Googlebot выполняет JS, и русскую главную
+     он индексировал бы с английским текстом. Контент при этом для всех
+     одинаковый — отличается только то, применяется ли удобный редирект. */
+  if(/bot|crawl|spider|slurp|inspectiontool|headless|lighthouse|pagespeed/i.test(navigator.userAgent)) return;
   var s=localStorage.getItem('lang');
   if(!s){
     var n=(navigator.language||'').toLowerCase(), z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
