@@ -328,9 +328,19 @@ function bindSettings() {
     errEl.hidden = true;
     okEl.hidden = true;
     form.reset();
+    fillPublishForm();
   };
   document.getElementById('settingsClose').onclick = () => { modal.hidden = true; };
   modal.onclick = (e) => { if (e.target === modal) modal.hidden = true; };
+
+  document.querySelectorAll('.mtab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.mtab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.modal-card form').forEach(f => {
+        f.hidden = f.dataset.tab !== tab.dataset.tab;
+      });
+    };
+  });
 
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -366,6 +376,58 @@ function bindSettings() {
   };
 }
 
+function fillPublishForm() {
+  const cfg = getPublishCfg();
+  document.getElementById('pubRepo').value = cfg.repo || '';
+  document.getElementById('pubBranch').value = cfg.branch || 'main';
+  document.getElementById('pubToken').value = cfg.token || '';
+  document.getElementById('publishError').hidden = true;
+  document.getElementById('publishOk').hidden = true;
+}
+
+function bindPublish() {
+  const form = document.getElementById('publishForm');
+  const errEl = document.getElementById('publishError');
+  const okEl = document.getElementById('publishOk');
+
+  function read() {
+    return {
+      repo: document.getElementById('pubRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, ''),
+      branch: document.getElementById('pubBranch').value.trim() || 'main',
+      token: document.getElementById('pubToken').value.trim()
+    };
+  }
+
+  function show(ok, text) {
+    errEl.hidden = ok; okEl.hidden = !ok;
+    (ok ? okEl : errEl).textContent = text;
+  }
+
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const cfg = read();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)) return show(false, 'Репозиторий в виде владелец/название');
+    if (!cfg.token) return show(false, 'Укажите токен');
+    localStorage.setItem(PUB_KEY, JSON.stringify(cfg));
+    show(true, 'Сохранено! Теперь «Сохранить» публикует правки на сайт.');
+  };
+
+  document.getElementById('publishTest').onclick = async () => {
+    const cfg = read();
+    if (!cfg.repo || !cfg.token) return show(false, 'Заполните репозиторий и токен');
+    show(false, 'Проверяем…');
+    errEl.hidden = false;
+    try {
+      const res = await fetch(`https://api.github.com/repos/${cfg.repo}/branches/${encodeURIComponent(cfg.branch)}`,
+        { headers: ghHeaders(cfg) });
+      if (!res.ok) return show(false, 'Не прошло: ' + await ghError(res));
+      show(true, 'Доступ есть — можно публиковать.');
+    } catch {
+      show(false, 'Нет связи с GitHub');
+    }
+  };
+}
+
 function bindLogout() {
   document.getElementById('btnLogout').onclick = () => {
     sessionStorage.removeItem('tce_auth');
@@ -385,6 +447,7 @@ async function initApp() {
   bindSettings();
   bindLogout();
   bindLangSwitch();
+  bindPublish();
 }
 
 async function init() {
@@ -451,21 +514,87 @@ function bindLangSwitch() {
   });
 }
 
+// ---- Публикация на сайт через GitHub ----
+const PUB_KEY = 'te_publish_cfg';
+const PUB_FILE = 'site-data.json';
+
+function getPublishCfg() {
+  try { return JSON.parse(localStorage.getItem(PUB_KEY)) || {}; }
+  catch { return {}; }
+}
+
+function b64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+
+async function ghError(res) {
+  let detail = res.statusText;
+  try { const j = await res.json(); if (j.message) detail = j.message; } catch {}
+  if (res.status === 401) return 'токен недействителен';
+  if (res.status === 403) return 'нет прав (нужно Contents: Read and write)';
+  if (res.status === 404) return 'репозиторий или ветка не найдены';
+  return detail;
+}
+
+function ghUrl(cfg) {
+  return `https://api.github.com/repos/${cfg.repo}/contents/${PUB_FILE}`;
+}
+
+function ghHeaders(cfg) {
+  return {
+    Authorization: 'Bearer ' + cfg.token,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+}
+
+async function publishToGitHub(json, cfg) {
+  const branch = cfg.branch || 'main';
+  const headers = ghHeaders(cfg);
+
+  // sha нужен, чтобы перезаписать существующий файл; при первой публикации его нет
+  let sha;
+  const cur = await fetch(ghUrl(cfg) + '?ref=' + encodeURIComponent(branch), { headers });
+  if (cur.ok) sha = (await cur.json()).sha;
+  else if (cur.status !== 404) throw new Error(await ghError(cur));
+
+  const body = { message: 'Обновление контента из админки', content: b64(json), branch };
+  if (sha) body.sha = sha;
+
+  const res = await fetch(ghUrl(cfg), { method: 'PUT', headers, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error(await ghError(res));
+}
+
 async function saveData() {
   localStorage.setItem('te_admin_data_v2', JSON.stringify(allData));
+  const json = JSON.stringify(allData, null, 2);
+  const cfg = getPublishCfg();
+
+  if (cfg.repo && cfg.token) {
+    toast('Публикуем на сайт…');
+    try {
+      await publishToGitHub(json, cfg);
+      toast('Опубликовано ✓ Сайт обновится за 1–2 минуты');
+    } catch (e) {
+      toast('Не опубликовано: ' + e.message);
+    }
+    return;
+  }
+
   try {
     const res = await fetch('save.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(allData)
+      body: json
     });
-    if (res.ok) {
-      toast('Сохранено на сервер ✓');
-    } else {
-      toast('Сохранено локально (сервер: ошибка)');
-    }
+    toast(res.ok ? 'Сохранено на сервер ✓' : 'Сохранено локально (публикация не настроена)');
   } catch {
-    toast('Сохранено локально (сервер недоступен)');
+    toast('Сохранено локально (публикация не настроена)');
   }
 }
 

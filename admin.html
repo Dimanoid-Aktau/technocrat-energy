@@ -70,10 +70,16 @@
 <div class="modal-overlay" id="settingsModal" hidden>
   <div class="modal-card">
     <div class="modal-header">
-      <h3>Настройки доступа</h3>
+      <h3>Настройки</h3>
       <button class="modal-close" id="settingsClose">&times;</button>
     </div>
-    <form id="settingsForm">
+
+    <div class="modal-tabs">
+      <button class="mtab active" data-tab="access">Доступ</button>
+      <button class="mtab" data-tab="publish">Публикация</button>
+    </div>
+
+    <form id="settingsForm" data-tab="access">
       <div class="login-field">
         <label for="setOldPass">Текущий пароль</label>
         <input id="setOldPass" type="password" required autocomplete="current-password">
@@ -94,6 +100,36 @@
       <p class="login-error" id="settingsError" hidden></p>
       <p class="settings-ok" id="settingsOk" hidden>Данные изменены!</p>
       <button class="login-btn" type="submit">Сохранить</button>
+    </form>
+
+    <form id="publishForm" data-tab="publish" hidden>
+      <p class="modal-hint">
+        Чтобы правки появлялись на сайте, админке нужен доступ к репозиторию.
+        Токен хранится только в этом браузере и никуда больше не передаётся.
+      </p>
+      <div class="login-field">
+        <label for="pubRepo">Репозиторий</label>
+        <input id="pubRepo" type="text" placeholder="владелец/репозиторий" autocomplete="off">
+      </div>
+      <div class="login-field">
+        <label for="pubBranch">Ветка</label>
+        <input id="pubBranch" type="text" placeholder="main" autocomplete="off">
+      </div>
+      <div class="login-field">
+        <label for="pubToken">GitHub-токен</label>
+        <input id="pubToken" type="password" placeholder="github_pat_…" autocomplete="off">
+      </div>
+      <p class="modal-hint modal-hint--steps">
+        Где взять: GitHub → Settings → Developer settings → Personal access tokens →
+        Fine-grained tokens → Generate new token. В Repository access выберите только
+        этот репозиторий, в Permissions включите <b>Contents: Read and write</b>.
+      </p>
+      <p class="login-error" id="publishError" hidden></p>
+      <p class="settings-ok" id="publishOk" hidden>Сохранено!</p>
+      <div class="modal-actions">
+        <button class="login-btn" type="submit">Сохранить</button>
+        <button class="login-btn login-btn--ghost" type="button" id="publishTest">Проверить</button>
+      </div>
     </form>
   </div>
 </div>
