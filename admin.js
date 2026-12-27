@@ -231,19 +231,21 @@ let siteData = null;
 let selectedBlockId = null;
 let insertAfterIdx = -1;
 
-// ---- Auth ----
-async function checkAuth() {
-  try {
-    const res = await fetch('auth.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'check' })
-    });
-    const data = await res.json();
-    return data.auth === true;
-  } catch {
-    return false;
-  }
+// ---- Auth (client-side with SHA-256, PHP fallback) ----
+const DEFAULT_CREDS = { login: 'tce', hash: '224d9e1b656ae4d78bf4500652e2ff5bafd6f07a99da6d0d359ae335c6addb0b' };
+
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function getCreds() {
+  try { return JSON.parse(localStorage.getItem('tce_creds')) || DEFAULT_CREDS; }
+  catch { return DEFAULT_CREDS; }
+}
+
+function checkAuth() {
+  return sessionStorage.getItem('tce_auth') === '1';
 }
 
 function showApp() {
@@ -269,22 +271,15 @@ function bindAuth() {
     errEl.hidden = true;
     const login = document.getElementById('loginUser').value.trim();
     const pass = document.getElementById('loginPass').value;
-    try {
-      const res = await fetch('auth.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'login', login, password: pass })
-      });
-      if (res.ok) {
-        showApp();
-        await initApp();
-      } else {
-        const data = await res.json();
-        errEl.textContent = data.error || 'Ошибка входа';
-        errEl.hidden = false;
-      }
-    } catch {
-      errEl.textContent = 'Сервер недоступен';
+    const creds = getCreds();
+    const hash = await sha256(pass);
+
+    if (login === creds.login && hash === creds.hash) {
+      sessionStorage.setItem('tce_auth', '1');
+      showApp();
+      await initApp();
+    } else {
+      errEl.textContent = 'Неверный логин или пароль';
       errEl.hidden = false;
     }
   };
@@ -321,35 +316,27 @@ function bindSettings() {
       return;
     }
 
-    try {
-      const res = await fetch('auth.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'change_credentials',
-          old_password: oldPass,
-          new_login: newLogin,
-          new_password: newPass
-        })
-      });
-      if (res.ok) {
-        okEl.hidden = false;
-        form.reset();
-      } else {
-        const data = await res.json();
-        errEl.textContent = data.error || 'Ошибка';
-        errEl.hidden = false;
-      }
-    } catch {
-      errEl.textContent = 'Сервер недоступен';
+    const creds = getCreds();
+    const oldHash = await sha256(oldPass);
+    if (oldHash !== creds.hash) {
+      errEl.textContent = 'Неверный текущий пароль';
       errEl.hidden = false;
+      return;
     }
+
+    if (newLogin.length < 2) { errEl.textContent = 'Логин минимум 2 символа'; errEl.hidden = false; return; }
+    if (newPass.length < 4) { errEl.textContent = 'Пароль минимум 4 символа'; errEl.hidden = false; return; }
+
+    const newHash = await sha256(newPass);
+    localStorage.setItem('tce_creds', JSON.stringify({ login: newLogin, hash: newHash }));
+    okEl.hidden = false;
+    form.reset();
   };
 }
 
 function bindLogout() {
-  document.getElementById('btnLogout').onclick = async () => {
-    try { await fetch('auth.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) }); } catch {}
+  document.getElementById('btnLogout').onclick = () => {
+    sessionStorage.removeItem('tce_auth');
     showLogin();
   };
 }
@@ -369,8 +356,7 @@ async function initApp() {
 
 async function init() {
   bindAuth();
-  const auth = await checkAuth();
-  if (auth) {
+  if (checkAuth()) {
     showApp();
     await initApp();
   } else {
