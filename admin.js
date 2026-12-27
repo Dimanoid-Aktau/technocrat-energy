@@ -9,14 +9,15 @@ const DEFAULT_DATA = {
     {
       id: 'nav', type: 'nav',
       data: {
-        brand: 'TECHNOCRAT ENERGY',
+        brand: 'Technocrat Energy',
         phone: '+90 552 369 47 14',
+        email: 'Info@technocratenergy.com',
         links: [
-          { text: 'Направления', href: '#directions' },
-          { text: 'Солнечные станции', href: '#solar' },
-          { text: 'Опреснение', href: '#water' },
-          { text: 'Обогреватели', href: '#heat' },
-          { text: 'Партнёры', href: '#partners' },
+          { text: 'Практический AI', href: 'ai.html' },
+          { text: 'Отопление Yanartaş', href: 'heat.html' },
+          { text: 'Солнечные панели', href: 'solar.html' },
+          { text: 'Водоочистка и опреснение', href: 'water.html' },
+          { text: 'Сотрудничество', href: '#cooperation' },
           { text: 'Контакты', href: '#contacts' }
         ]
       }
@@ -25,85 +26,75 @@ const DEFAULT_DATA = {
       id: 'hero', type: 'cover',
       data: {
         kicker: '',
-        title: 'Энергетика\nПроизводство\nИнфраструктура',
-        description: 'Проектируем, строим и обслуживаем солнечные электростанции, системы опреснения и водоподготовки, производим кварцевые обогреватели. Полный цикл — от расчёта до ввода объекта в эксплуатацию.',
+        title: 'Энергия\nТехнологии\nИнтеллект',
+        description: 'Реальный бизнес. Реальный опыт. Практические инновации. Внедряем работающий AI в ежедневные операции компаний, поставляем системы отопления Yanartaş и промышленные компоненты из-за рубежа.',
+        descriptionMobile: 'Рабочий AI для бизнеса, системы отопления Yanartaş и промышленные компоненты из-за рубежа.',
         buttons: [
-          { text: 'Рассчитать проект', href: '#contacts', style: 'primary' },
-          { text: 'Реализованные объекты', href: '#solar', style: 'ghost' }
+          { text: 'Обсудить пилотный проект', href: 'ai.html#pilot', style: 'primary' },
+          { text: 'Системы отопления Yanartaş', href: 'heat.html', style: 'ghost' }
         ],
         bgType: 'video',
-        bgImage: 'img/hero.webp',
+        bgImage: 'img/hero-poster.jpg',
         bgVideo: '20261129_104353_UTC_0.mp4'
       }
     },
     {
       id: 'directions', type: 'features',
       data: {
-        title: 'Три направления, один подход — под ключ',
-        subtitle: 'Мы не перепродаём оборудование. Мы считаем, проектируем, монтируем и сопровождаем объект весь срок его службы.',
+        title: 'Четыре направления, один подход — практический',
+        subtitle: 'На этой странице нет обещаний на бумаге: либо это работает сегодня, либо предлагается как пилот с заранее оговорёнными рамками.',
         cards: [
           {
-            image: 'img/solar-cover.webp',
-            title: 'Солнечные электростанции',
-            items: ['Экономия на электроэнергии с первого месяца', 'Энергонезависимость и надёжность снабжения', 'Окупаемость — порядка 6 лет'],
-            link: 'solar.html', linkText: 'Смотреть объекты'
-          },
-          {
-            image: 'img/water-cover.webp',
-            title: 'Опреснение и водоподготовка',
-            items: ['Доступ к неиссякаемому источнику воды', 'Снижение нагрузки на природные источники', 'Стабильное качество: обратный осмос + SCADA'],
-            link: 'water.html', linkText: 'Смотреть объекты'
+            image: 'img/ai-cover.webp?v=2',
+            title: 'Практический AI и автоматизация',
+            items: ['Многоязычный агент отвечает клиентам в WhatsApp и Messenger', 'Квалификация запросов и предварительные технические расчёты', 'Действующий кейс: Yanartaş, Турция'],
+            link: 'ai.html', linkText: 'Как это работает'
           },
           {
             image: 'img/h-product.webp',
-            title: 'Кварцевые обогреватели',
-            items: ['Не сушат воздух, работают бесшумно', 'Ресурс 25 лет, гарантия 5 лет', 'КПД нагревательного элемента выше 98%'],
-            link: 'heat.html', linkText: 'Смотреть производство'
+            title: 'Системы отопления Yanartaş',
+            items: ['Кварцевые отопительные панели: модели 480 и 700 Вт', 'Индивидуальный расчёт отопления через нашего AI-агента', 'Продажи и поддержка в Турции под брендом Yanartaş'],
+            link: 'heat.html', linkText: 'Смотреть отопление'
+          },
+          {
+            image: 'img/solar-cover.webp',
+            title: 'Солнечные панели',
+            items: ['Фотоэлектрические модули и инверторы', 'Несущие конструкции, кабель, коннекторы', 'Поставка по спецификации, без монтажа'],
+            link: 'solar.html', linkText: 'Солнечные поставки'
+          },
+          {
+            image: 'img/water-cover.webp',
+            title: 'Водоочистка и опреснение',
+            items: ['Мембраны RO / SWRO и корпуса под них', 'Клапаны, фитинги, датчики, кальцит', 'Антискаланты и химия для очистки мембран'],
+            link: 'water.html', linkText: 'Поставки для водоочистки'
           }
         ]
       }
     },
     {
-      id: 'slat-solar', type: 'slat',
+      id: 'slat-ai', type: 'slat',
       data: {
-        kicker: 'Technocrat Energy × CW Energy',
-        titleA: 'Солнечные\nэлектростанции',
-        titleB: '101,6 МВт\nвведённой мощности',
-        link: 'solar.html', linkText: 'Смотреть объекты',
-        bgImage: 'img/solar-hero-1.jpg',
-        bgImage2: 'img/solar-hero-2.jpg'
+        kicker: 'Практический AI',
+        titleA: 'AI-агент\nв реальном бизнесе',
+        titleB: 'Практический AI\nи автоматизация бизнеса',
+        link: 'ai.html', linkText: 'Как это работает',
+        bgImage: 'img/ai-cover.webp',
+        bgImage2: 'img/ai-hero.webp'
       }
     },
     {
-      id: 'desc-solar', type: 'text',
+      id: 'desc-ai', type: 'text',
       data: {
-        text: '8 солнечных электростанций общей мощностью 101,6 МВт — построены под ключ совместно с CW Energy. Полный цикл: проектирование, поставка оборудования, монтаж и подключение к сети.'
-      }
-    },
-    {
-      id: 'slat-water', type: 'slat',
-      data: {
-        kicker: 'Technocrat Energy',
-        titleA: 'Опреснение\nи водоподготовка',
-        titleB: 'Чистая вода\nдля промышленности',
-        link: 'water.html', linkText: 'Смотреть объекты',
-        bgImage: 'img/water-hero-1.jpg',
-        bgImage2: 'img/water-hero-2.jpg'
-      }
-    },
-    {
-      id: 'desc-water', type: 'text',
-      data: {
-        text: 'Обратный осмос, ультрафильтрация и мобильные контейнерные комплексы — от опреснения морской воды до многоступенчатой очистки для промышленных объектов.'
+        text: 'Многоязычный агент отвечает клиентам в WhatsApp и Messenger, квалифицирует запрос, готовит предварительный технический расчёт и передаёт разговор сотруднику, когда нужен человек. Действующий кейс — Yanartaş в Турции.'
       }
     },
     {
       id: 'slat-heat', type: 'slat',
       data: {
-        kicker: 'Technocrat Energy × Yanartas',
-        titleA: 'Кварцевые\nобогреватели',
-        titleB: 'Технология\nкомфортного тепла',
-        link: 'heat.html', linkText: 'Смотреть производство',
+        kicker: 'Yanartaş',
+        titleA: 'Системы отопления\nYanartaş',
+        titleB: '480 и 700 Вт\nкварцевые панели',
+        link: 'heat.html', linkText: 'Смотреть отопление',
         bgImage: 'img/heat-hero-1.jpg',
         bgImage2: 'img/heat-hero-2.jpg'
       }
@@ -111,42 +102,80 @@ const DEFAULT_DATA = {
     {
       id: 'desc-heat', type: 'text',
       data: {
-        text: 'Кварцевые обогреватели Yanartas: КПД выше 98%, ресурс более 25 лет, бесшумная работа без осушения воздуха. Собственная разработка и производственный альянс с YANARTAS.'
+        text: 'Кварцевые отопительные панели Yanartaş в двух моделях — 480 и 700 Вт. Продажи и поддержка в Турции. Любой запрос начинается с индивидуального расчёта отопления, который делает наш AI-агент, затем подключается человек. Цены и характеристики подтверждаем по запросу.'
       }
     },
     {
-      id: 'partners', type: 'partners',
+      id: 'slat-solar', type: 'slat',
       data: {
-        title: 'Работаем с теми, кто отвечает за результат',
-        subtitle: 'Долгосрочные отношения с компаниями разного масштаба — от локальных поставщиков до международных корпораций.',
+        kicker: 'Международные промышленные поставки',
+        titleA: 'Солнечные модули\nи комплектующие',
+        titleB: 'Поставка\nпо запросу',
+        link: 'solar.html', linkText: 'Солнечные поставки',
+        bgImage: 'img/solar-hero-1.jpg',
+        bgImage2: 'img/solar-hero-2.jpg'
+      }
+    },
+    {
+      id: 'desc-solar', type: 'text',
+      data: {
+        text: 'Фотоэлектрические модули, инверторы, несущие конструкции, кабель и коннекторы — поставка по спецификации. Количество, сроки и цену подтверждаем по каждому запросу.'
+      }
+    },
+    {
+      id: 'slat-water', type: 'slat',
+      data: {
+        kicker: 'Международные промышленные поставки',
+        titleA: 'Водоочистка\nи опреснение',
+        titleB: 'Компоненты\nи расходные материалы',
+        link: 'water.html', linkText: 'Поставки для водоочистки',
+        bgImage: 'img/water-hero-1.jpg',
+        bgImage2: 'img/water-hero-2.jpg'
+      }
+    },
+    {
+      id: 'desc-water', type: 'text',
+      data: {
+        text: 'Компоненты RO и SWRO: мембраны, пермеатные шланги, клапаны и фитинги, датчики, кальцит, антискаланты и химия для очистки мембран. Только поставка компонентов, без строительства.'
+      }
+    },
+    {
+      id: 'cooperation', type: 'partners',
+      data: {
+        title: 'Институциональное сотрудничество',
+        subtitle: 'Ищем партнёров по двум направлениям — с понятными рамками для обеих сторон.',
         items: [
-          { name: 'CW ENERGY', desc: 'Солнечные электростанции' },
-          { name: 'AVT AUTOMATION', desc: 'Инжиниринг и автоматизация' },
-          { name: 'TAF TEKNİK ARITMA', desc: 'Водоподготовка' },
-          { name: 'YANARTAŞ', desc: 'Производство обогревателей' }
+          { name: 'США', desc: 'Проверка спроса на Practical AI и пилотные партнёрства с малым и средним бизнесом: оговорённые рамки пилота, измеримый результат, никаких обязательств за его пределами.' },
+          { name: 'Турция', desc: 'Цифровизация KOBİ, международное сотрудничество и экспорт: внедрение AI, системы отопления Yanartaş и поставки промышленных компонентов.' }
         ]
+      }
+    },
+    {
+      id: 'coop-note', type: 'text',
+      data: {
+        text: 'Technocrat Energy LLC (США) и Yeni Turan Ltd. (Турция) — самостоятельные юридические лица. Yanartaş — бренд систем отопления, который продаётся и поддерживается в Турции.'
       }
     },
     {
       id: 'contacts', type: 'contacts',
       data: {
-        title: 'Расскажите о задаче — вернёмся с расчётом',
-        subtitle: 'Для поддержания взаимовыгодного диалога и обмена актуальной информацией свяжитесь с нами любым удобным способом.',
+        title: 'Расскажите о задаче — вернёмся с рамками работ',
+        subtitle: 'Пилотный проект, расчёт отопления или запрос на компоненты — пишите любым удобным способом.',
         offices: [
-          { label: 'ГОЛОВНОЙ ОФИС', address: 'Альтынкум Мах., 459 ск., Варол 6, кв. 9, внутр. дверь 5\nКоньяалты / Анталья, Турция' },
-          { label: 'ДОЧЕРНЯЯ КОМПАНИЯ', address: '3400 Cottage Way, STE G2 #32814\nСакраменто, Калифорния 95825, США' }
+          { label: 'ТУРЦИЯ', address: 'Altınkum Mah., 459 Sk., Varol 6, кв. 9, внутр. дверь 5\nКоньяалты / Анталья, Турция' },
+          { label: 'США', address: '3400 Cottage Way, STE G2 #32814\nСакраменто, Калифорния 95825, США' }
         ],
         phone: '+90 552 369 47 14',
         email: 'Info@technocratenergy.com',
-        formFields: ['Ваше имя', 'Телефон или e-mail', 'Направление', 'Задача'],
+        formFields: ['ВАШЕ ИМЯ', 'ТЕЛЕФОН ИЛИ E-MAIL', 'НАПРАВЛЕНИЕ', 'ЗАДАЧА'],
         buttonText: 'Отправить заявку'
       }
     },
     {
       id: 'footer', type: 'footer',
       data: {
-        brand: 'TECHNOCRAT ENERGY',
-        description: 'Международная энергетическая компания: решения для отопления, солнечные энергетические системы и водная инфраструктура.',
+        brand: 'Technocrat Energy',
+        description: 'Энергия. Технологии. Интеллект. Практический AI и автоматизация бизнеса, системы отопления Yanartaş и международные промышленные поставки.',
         copyright: '© 2026 TECHNOCRAT ENERGY LLC. Все права защищены.',
         location: 'Анталья, Турция · Сакраменто, США'
       }
@@ -161,7 +190,7 @@ const BLOCK_TYPES = {
   features: { label: 'Преимущества',  icon: 'grid',    code: 'FT' },
   slat:     { label: 'Секция с фото', icon: 'layers',  code: 'SL' },
   text:     { label: 'Текстовый блок',icon: 'text',    code: 'TX' },
-  partners: { label: 'Партнёры',      icon: 'users',   code: 'PT' },
+  partners: { label: 'Сотрудничество', icon: 'users',  code: 'PT' },
   contacts: { label: 'Контакты',      icon: 'mail',    code: 'CT' },
   footer:   { label: 'Подвал',        icon: 'footer',  code: 'FO' },
   heading:  { label: 'Заголовок',     icon: 'heading', code: 'HD' },
@@ -181,7 +210,7 @@ const LIBRARY_BLOCKS = [
   { type: 'slat',     desc: 'Полноэкранная секция с фото' },
   { type: 'image',    desc: 'Одно изображение' },
   { type: 'gallery',  desc: 'Сетка изображений' },
-  { type: 'partners', desc: 'Логотипы партнёров' },
+  { type: 'partners', desc: 'Карточки направлений' },
   { type: 'contacts', desc: 'Форма и контактная информация' },
   { type: 'columns',  desc: 'Многоколоночный макет' },
   { type: 'button',   desc: 'Кнопка-призыв к действию' },
@@ -370,7 +399,7 @@ async function loadData() {
     if (res.ok) { siteData = await res.json(); return; }
   } catch {}
   try {
-    const saved = localStorage.getItem('te_admin_data');
+    const saved = localStorage.getItem('te_admin_data_v2');
     siteData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
   } catch {
     siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -378,7 +407,7 @@ async function loadData() {
 }
 
 async function saveData() {
-  localStorage.setItem('te_admin_data', JSON.stringify(siteData));
+  localStorage.setItem('te_admin_data_v2', JSON.stringify(siteData));
   try {
     const res = await fetch('save.php', {
       method: 'POST',
@@ -785,6 +814,7 @@ function getEditorFields(block) {
       fields.push(fieldText('НАДЗАГОЛОВОК', d.kicker, v => d.kicker = v));
       fields.push(fieldTextarea('ЗАГОЛОВОК', d.title, v => { d.title = v; renderCanvas(); renderBlockList(); }));
       fields.push(fieldTextarea('ОПИСАНИЕ', d.description, v => { d.description = v; renderCanvas(); }));
+      fields.push(fieldTextarea('ОПИСАНИЕ (МОБИЛЬНОЕ)', d.descriptionMobile || '', v => d.descriptionMobile = v));
       fields.push(fieldCollapse('КНОПКИ', () => fieldButtonList(d.buttons, updated => { d.buttons = updated; renderCanvas(); })));
       fields.push(fieldImage('ФОНОВОЕ ИЗОБРАЖЕНИЕ', d.bgImage, v => { d.bgImage = v; renderCanvas(); }));
       break;
@@ -855,6 +885,7 @@ function getEditorFields(block) {
     case 'nav':
       fields.push(fieldText('БРЕНД', d.brand, v => { d.brand = v; renderCanvas(); renderBlockList(); }));
       fields.push(fieldText('ТЕЛЕФОН', d.phone, v => { d.phone = v; renderCanvas(); }));
+      fields.push(fieldText('E-MAIL', d.email || '', v => d.email = v));
       fields.push(fieldCollapse('ССЫЛКИ МЕНЮ', () => {
         return fieldNavLinks(d.links, updated => { d.links = updated; renderCanvas(); });
       }));
