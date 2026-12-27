@@ -15,7 +15,7 @@ LANGS = {'en': ('en-US', 'en_US'), 'tr': ('tr-TR', 'tr_TR')}
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'content',
          'data-ok', 'data-err', 'data-sending', 'value')
 # пути к файлам в корне: из подпапки до них на уровень выше
-ASSETS = r'(img/|style\.css|app\.js|slat-shutter\.js|hero-mobile\.mp4|20261129_104353_UTC_0\.mp4)'
+ASSETS = r'(img/|style\.css|app\.js|slat-shutter\.js|load-content\.js|hero-mobile\.mp4|20261129_104353_UTC_0\.mp4)'
 CYR = re.compile(r'[Ѐ-ӿ]')
 
 

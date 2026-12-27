@@ -256,7 +256,10 @@ function icon(name, size) {
 }
 
 // ---- State ----
-let siteData = null;
+const LANGS = ['ru', 'en', 'tr'];
+let allData = null;       // { ru: {blocks}, en: {blocks}, tr: {blocks} }
+let currentLang = 'ru';
+let siteData = null;      // срез allData для текущего языка
 let selectedBlockId = null;
 let insertAfterIdx = -1;
 
@@ -381,6 +384,7 @@ async function initApp() {
   bindPanelNav();
   bindSettings();
   bindLogout();
+  bindLangSwitch();
 }
 
 async function init() {
@@ -393,26 +397,67 @@ async function init() {
   }
 }
 
+function defaults() {
+  return JSON.parse(JSON.stringify({
+    ru: DEFAULT_DATA,
+    en: (window.DEFAULT_I18N || {}).en || DEFAULT_DATA,
+    tr: (window.DEFAULT_I18N || {}).tr || DEFAULT_DATA
+  }));
+}
+
 async function loadData() {
+  allData = null;
   try {
     const res = await fetch('site-data.json?t=' + Date.now());
-    if (res.ok) { siteData = await res.json(); return; }
+    if (res.ok) allData = await res.json();
   } catch {}
-  try {
-    const saved = localStorage.getItem('te_admin_data_v2');
-    siteData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
-  } catch {
-    siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  if (!allData) {
+    try {
+      const saved = localStorage.getItem('te_admin_data_v2');
+      if (saved) allData = JSON.parse(saved);
+    } catch {}
   }
+  if (!allData) allData = defaults();
+  // язык, которого нет в сохранённых данных, берём из дефолтов
+  const fallback = defaults();
+  LANGS.forEach(l => { if (!allData[l] || !allData[l].blocks) allData[l] = fallback[l]; });
+  siteData = allData[currentLang];
+}
+
+function setLang(lang) {
+  if (!LANGS.includes(lang) || lang === currentLang) return;
+  currentLang = lang;
+  siteData = allData[lang];
+  selectedBlockId = null;
+  document.querySelectorAll('.lang-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.lang === lang));
+  showBlockList();
+  renderBlockList();
+  renderCanvas();
+}
+
+// Набор и порядок блоков общий для всех языков, тексты — свои.
+function syncStructure() {
+  LANGS.filter(l => l !== currentLang).forEach(lang => {
+    const have = new Map(allData[lang].blocks.map(b => [b.id, b]));
+    allData[lang].blocks = siteData.blocks.map(b =>
+      have.get(b.id) || JSON.parse(JSON.stringify(b)));
+  });
+}
+
+function bindLangSwitch() {
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.onclick = () => setLang(btn.dataset.lang);
+  });
 }
 
 async function saveData() {
-  localStorage.setItem('te_admin_data_v2', JSON.stringify(siteData));
+  localStorage.setItem('te_admin_data_v2', JSON.stringify(allData));
   try {
     const res = await fetch('save.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(siteData)
+      body: JSON.stringify(allData)
     });
     if (res.ok) {
       toast('Сохранено на сервер ✓');
@@ -581,16 +626,18 @@ function handleBlockAction(idx, action) {
       const copy = JSON.parse(JSON.stringify(siteData.blocks[idx]));
       copy.id = copy.type + '-' + Date.now();
       siteData.blocks.splice(idx + 1, 0, copy);
+      syncStructure();
       renderBlockList();
       renderCanvas();
       break;
     case 'delete':
-      if (confirm('Удалить этот блок?')) {
+      if (confirm('Удалить этот блок? Он удалится во всех языковых версиях.')) {
         if (siteData.blocks[idx].id === selectedBlockId) {
           selectedBlockId = null;
           showBlockList();
         }
         siteData.blocks.splice(idx, 1);
+        syncStructure();
         renderBlockList();
         renderCanvas();
       }
@@ -601,6 +648,7 @@ function handleBlockAction(idx, action) {
 function moveBlock(fromIdx, toIdx) {
   const [block] = siteData.blocks.splice(fromIdx, 1);
   siteData.blocks.splice(toIdx, 0, block);
+  syncStructure();
   renderBlockList();
   renderCanvas();
 }
@@ -1217,6 +1265,7 @@ function addBlock(type) {
     siteData.blocks.push(newBlock);
   }
   insertAfterIdx = -1;
+  syncStructure();
 
   showBlockList();
   renderBlockList();

@@ -1,9 +1,19 @@
 /* load-content.js — подгружает данные из site-data.json и патчит DOM.
    Если файл не найден — показывается оригинальный HTML без изменений. */
 (function () {
-  fetch('site-data.json', { cache: 'no-store' })
+  // /en/ и /tr/ лежат на уровень ниже корня, где находится site-data.json
+  const depth = location.pathname.replace(/\/[^/]*$/, '/').split('/').length - 2;
+  const base = '../'.repeat(depth);
+  const lang = (document.documentElement.lang || 'ru').slice(0, 2).toLowerCase();
+
+  fetch(base + 'site-data.json', { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
-    .then(data => { if (data && data.blocks) apply(data.blocks); })
+    .then(data => {
+      if (!data) return;
+      // старый формат — один язык; новый — { ru, en, tr }
+      const set = data.blocks ? data : data[lang] || data.ru;
+      if (set && set.blocks) apply(set.blocks);
+    })
     .catch(() => {});
 
   // Заменяет текст, сохраняя инлайновые SVG-иконки из вёрстки.
