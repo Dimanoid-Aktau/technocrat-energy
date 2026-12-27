@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ-панель — Technocrat Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 32 32" fill="none" width="36" height="36"><path d="M16 2 3 24h9l-2 8 14-22h-9l1-8Z" fill="#ffb020"/></svg>
+    </div>
+    <h2 class="login-title">TECHNOCRAT ENERGY</h2>
+    <p class="login-subtitle">Вход в админ-панель</p>
+    <form id="loginForm" autocomplete="on">
+      <div class="login-field">
+        <label for="loginUser">Логин</label>
+        <input id="loginUser" type="text" autocomplete="username" required>
+      </div>
+      <div class="login-field">
+        <label for="loginPass">Пароль</label>
+        <input id="loginPass" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="login-error" id="loginError" hidden></p>
+      <button class="login-btn" type="submit">Войти</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar-left">
+    <a href="index.html" class="topbar-logo" target="_blank" title="Открыть сайт">
+      <svg viewBox="0 0 32 32" fill="none" width="22" height="22"><path d="M16 2 3 24h9l-2 8 14-22h-9l1-8Z" fill="#ffb020"/></svg>
+      <span>TECHNOCRAT ENERGY</span>
+    </a>
+    <span class="topbar-sep">|</span>
+    <span class="topbar-label">Админ-панель</span>
+  </div>
+  <div class="topbar-right">
+    <button class="topbar-btn topbar-btn--outline" id="btnPreview" title="Предпросмотр">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      Предпросмотр
+    </button>
+    <button class="topbar-btn topbar-btn--outline" id="btnSettings" title="Настройки">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button class="topbar-btn topbar-btn--save" id="btnSave">Сохранить</button>
+    <button class="topbar-btn topbar-btn--publish" id="btnPublish">Сохранить и закрыть</button>
+    <button class="topbar-btn topbar-btn--outline" id="btnLogout" title="Выйти">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Выйти
+    </button>
+  </div>
+</header>
+
+<!-- ===== SETTINGS MODAL ===== -->
+<div class="modal-overlay" id="settingsModal" hidden>
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Настройки доступа</h3>
+      <button class="modal-close" id="settingsClose">&times;</button>
+    </div>
+    <form id="settingsForm">
+      <div class="login-field">
+        <label for="setOldPass">Текущий пароль</label>
+        <input id="setOldPass" type="password" required autocomplete="current-password">
+      </div>
+      <hr class="modal-divider">
+      <div class="login-field">
+        <label for="setNewLogin">Новый логин</label>
+        <input id="setNewLogin" type="text" required autocomplete="username">
+      </div>
+      <div class="login-field">
+        <label for="setNewPass">Новый пароль</label>
+        <input id="setNewPass" type="password" required autocomplete="new-password">
+      </div>
+      <div class="login-field">
+        <label for="setNewPass2">Повторите пароль</label>
+        <input id="setNewPass2" type="password" required autocomplete="new-password">
+      </div>
+      <p class="login-error" id="settingsError" hidden></p>
+      <p class="settings-ok" id="settingsOk" hidden>Данные изменены!</p>
+      <button class="login-btn" type="submit">Сохранить</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div class="layout" id="mainLayout" hidden>
+
+  <!-- LEFT PANEL -->
+  <aside class="panel" id="panel">
+
+    <!-- EDITOR (shown when editing a block) -->
+    <div class="panel-view" id="viewEditor" hidden>
+      <div class="panel-head">
+        <button class="panel-back" id="editorBack" title="Назад">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h3 class="panel-title" id="editorTitle">Редактирование</h3>
+      </div>
+      <div class="panel-scroll" id="editorFields"></div>
+    </div>
+
+    <!-- BLOCK LIST (default view) -->
+    <div class="panel-view" id="viewBlocks">
+      <div class="panel-head">
+        <h3 class="panel-title">Блоки страницы</h3>
+        <button class="panel-icon-btn" id="btnOpenLib" title="Библиотека блоков">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="panel-scroll" id="blockListPanel"></div>
+    </div>
+
+    <!-- LIBRARY (shown when adding a block) -->
+    <div class="panel-view" id="viewLibrary" hidden>
+      <div class="panel-head">
+        <h3 class="panel-title">Библиотека блоков</h3>
+        <button class="panel-icon-btn" id="libClose" title="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="panel-tabs">
+        <button class="ptab active">Базовые</button>
+        <button class="ptab">Вайб</button>
+        <button class="ptab">Про</button>
+      </div>
+      <div class="panel-scroll">
+        <div class="lib-list" id="libList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CANVAS -->
+  <main class="canvas" id="canvas">
+    <div class="canvas-inner" id="canvasInner"></div>
+  </main>
+</div>
+
+<!-- ===== BOTTOM BAR ===== -->
+<div class="bottombar" id="bottomBar" hidden>
+  <div class="bottombar-inner">
+    <button class="btab active" data-filter="all">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      ВСЕ БЛОКИ
+    </button>
+    <button class="btab" data-filter="cover">Обложка</button>
+    <button class="btab" data-filter="heading">Заголовок: средний</button>
+    <button class="btab" data-filter="text">Текст</button>
+    <button class="btab" data-filter="features">Преимущества</button>
+    <button class="btab" data-filter="image">Изображение</button>
+    <button class="btab" data-filter="gallery">Галерея</button>
+    <button class="btab" data-filter="divider">Линия</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
